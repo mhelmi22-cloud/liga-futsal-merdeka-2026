@@ -168,7 +168,6 @@ function formatMalayDate(iso, withYear = true) {
 function renderHeader(data) {
   const myt = getMytParts();
   document.getElementById("brandSubtitle").textContent = data.meta.subtitle;
-  document.getElementById("ownerAvatar").textContent = data.meta.initials;
   document.getElementById("dateLine").textContent = myt.formattedDate;
   document.getElementById("footerUpdated").textContent = "Kemas kini data: " + data.meta.lastUpdated;
 

@@ -5,8 +5,8 @@ const SCOPE = new URL(self.registration.scope);
 const PRECACHE = [
   "./",
   "./index.html",
-  "./styles.css?v=20270102-8",
-  "./app.js?v=20270102-8",
+  "./styles.css?v=20270102-9",
+  "./app.js?v=20270102-9",
   "./data.json",
   "./manifest.webmanifest",
   "./assets/hero-golf.jpg",
