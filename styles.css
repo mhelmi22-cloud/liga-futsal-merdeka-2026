@@ -260,7 +260,7 @@ html, body {
   flex-wrap: wrap;
 }
 
-.greeting {
+.greeting-removed {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.35rem, 2.8vw, 1.85rem);
   font-weight: 800;
@@ -1241,3 +1241,191 @@ html, body {
 }
 
 [hidden] { display: none !important; }
+
+/* Kemas kini padat: saiz teks dan jarak mengikut permintaan Tuan */
+body { font-size: 12px; line-height: 1.35; }
+.app-shell { padding: 10px 10px 86px; gap: 8px; }
+.hero-card { border-radius: 16px; }
+.hero-inner { padding: 8px 10px; gap: 7px; }
+.hero-media { background-position: center 45%; }
+.hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(10,14,26,.80) 0%, rgba(13,19,36,.64) 55%, rgba(15,21,38,.48) 100%),
+    linear-gradient(180deg, rgba(9,13,22,.25), rgba(9,13,22,.40));
+}
+
+.topbar, .topbar-actions { display: flex; flex-wrap: nowrap; align-items: center; }
+.topbar { gap: 8px; }
+.topbar-actions { flex: 1; min-width: 0; justify-content: flex-end; gap: 8px; }
+.brand-group { flex-shrink: 0; gap: 6px; }
+.brand-title { flex-wrap: nowrap; align-items: baseline; gap: 0; white-space: nowrap; }
+.brand-my, .brand-pa { font-size: 19px; line-height: 1.2; }
+.brand-sub { margin-left: 8px; font-size: 11px; }
+.icon-btn { width: 30px; height: 30px; border-radius: 9px; padding: 0; flex-shrink: 0; }
+.icon-btn svg { width: 16px; height: 16px; }
+.avatar-pill { width: 30px; height: 30px; font-size: 11px; border-width: 1px; }
+.bell-badge { top: -4px; right: -4px; min-width: 15px; height: 15px; padding: 0 3px; font-size: 9.5px; box-shadow: 0 0 0 1.5px #0f1628; }
+.search-wrap, .search-wrap:focus-within { width: 280px; max-width: 100%; height: 30px; min-width: 0; padding: 0 7px; border-radius: 9px; }
+.search-ico { width: 13px; height: 13px; }
+.search-wrap input { min-width: 0; height: 100%; padding: 0 0 0 5px; font-size: 11.5px; }
+.search-wrap input::placeholder { color: #b8c1da; opacity: 1; }
+.search-wrap input::-webkit-search-cancel-button { display: none; }
+.search-clear { padding: 0 0 0 3px; font-size: 15px; }
+
+.hero-content { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
+.hero-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.date-line { margin: 0; font-size: 12px; line-height: 1.3; font-weight: 600; color: #fff; }
+.slogan { margin: 0; font-size: 11.5px; line-height: 1.3; gap: 2px; color: #e2e8f0; }
+.weather-pill { flex-shrink: 0; gap: 6px; padding: 5px 9px; border-radius: 10px; background: rgba(15,22,42,.78); }
+.weather-icon { font-size: 18px; }
+.weather-meta { gap: 1px; min-width: 0; }
+.weather-top, .weather-bottom { display: flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1.25; }
+.weather-city { font-size: 11px; font-weight: 700; color: #fff; }
+.weather-temp { font-size: 13px; line-height: 1.2; }
+.weather-bottom { font-size: 10.5px; color: #e2e8f0; }
+#weatherStatus { font-weight: 700; }
+.wx-dry #weatherStatus { color: #4ade80; }
+.wx-risk #weatherStatus { color: #fcd34d; }
+.wx-rain #weatherStatus { color: #7dd3fc; }
+#weatherNote { font-size: 10px; color: #cbd5f5; }
+
+.search-banner { padding: 6px 10px; font-size: 11.5px; gap: 8px; }
+.link-btn { font-size: 11px; }
+
+.kpi-grid { gap: 7px; }
+.kpi-card { gap: 7px; padding: 8px 10px; border-radius: 12px; min-width: 0; }
+.kpi-icon { width: 30px; height: 30px; border-radius: 9px; }
+.kpi-icon svg { width: 16px; height: 16px; }
+.kpi-val { font-size: 16px; line-height: 1.2; white-space: normal; overflow: visible; text-overflow: clip; }
+.kpi-label { margin-top: 1px; font-size: 11px; line-height: 1.25; color: #cbd5ee; white-space: normal; overflow: visible; text-overflow: clip; }
+.kpi-arrow { font-size: 15px; line-height: 1; }
+
+.bento-grid { gap: 8px; }
+.bento-card { padding: 10px; gap: 8px; border-radius: 14px; min-width: 0; }
+.card-head, .card-title-wrap { gap: 6px; }
+.card-title-wrap h2 { font-size: 13.5px; line-height: 1.3; }
+.card-ico { width: 23px; height: 23px; border-radius: 7px; }
+.card-ico svg { width: 14px; height: 14px; }
+.card-meta { font-size: 10.5px; }
+.ghost-btn { padding: 3px 8px; font-size: 10.5px; }
+
+.cal-weekdays { font-size: 10.5px; color: var(--text-muted); padding-bottom: 0; }
+.bento-card .cal-weekdays { margin-bottom: -5px; }
+.cal-days { gap: 3px; }
+.cal-cell { aspect-ratio: auto; height: 32px; border-radius: 8px; font-size: 12px; line-height: 1; gap: 3px; padding: 0; }
+.cal-cell.is-today { border-radius: 999px; width: 32px; justify-self: center; }
+.cal-dots { height: 4px; gap: 2px; }
+.cal-dot { width: 4px; height: 4px; }
+.cal-detail-box { padding: 7px 9px; border-radius: 9px; }
+.cal-detail-date { font-size: 10.5px; }
+.cal-detail-text { margin-top: 1px; font-size: 12px; }
+
+.timeline-list, .checklist-wrap, .projects-list, .dates-list, .finance-wrap, .fin-list { gap: 5px; }
+.timeline-item { grid-template-columns: 10px 43px minmax(0,1fr); gap: 7px; padding: 6px 8px; border-radius: 9px; }
+.tl-dot { width: 7px; height: 7px; margin-top: 4px; }
+.tl-date { font-size: 11px; padding-top: 0; }
+.tl-title, .check-title, .proj-title, .date-info-title, .fin-row-title { font-size: 12.5px; line-height: 1.3; }
+.tl-sub, .check-detail, .proj-detail, .date-info-sub, .fin-row-note, .fin-sub { font-size: 11px; line-height: 1.35; margin-top: 1px; color: #aab5d0; }
+
+.filter-row { gap: 4px; }
+.chip { padding: 3px 9px; font-size: 11px; }
+.check-item { align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; }
+.check-box { width: 18px; height: 18px; border-radius: 5px; border-width: 1.5px; margin-top: 0; }
+.check-box svg { width: 12px; height: 12px; }
+.pill { padding: 2px 7px; font-size: 10.5px; line-height: 1.3; }
+
+.donut-layout { gap: 12px; padding: 4px; flex-wrap: nowrap; }
+.donut-wrap { width: 112px; height: 112px; }
+.donut-pct { font-size: 22px; }
+.donut-sub { font-size: 10.5px; }
+.donut-stats { min-width: 0; gap: 6px; }
+.donut-headline { font-size: 13px; padding-bottom: 4px; }
+.stat-row { gap: 7px; font-size: 12px; }
+.stat-dot { width: 8px; height: 8px; }
+
+.project-item { padding: 7px 8px; gap: 2px; border-radius: 10px; }
+.proj-top { gap: 6px; }
+.proj-cat { font-size: 10.5px; padding: 1px 6px; flex-shrink: 0; }
+.proj-bar-row { gap: 7px; margin-top: 1px; }
+.proj-track { height: 5px; }
+.proj-status-tag { font-size: 10.5px; }
+.date-card-row { gap: 9px; padding: 5px 8px; border-radius: 10px; }
+.date-badge { width: 34px; height: 34px; border-radius: 9px; }
+.date-badge-num { font-size: 14px; }
+.date-badge-mon { font-size: 9.5px; }
+
+.fin-pair { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.fin-box { padding: 8px 9px; border-radius: 10px; }
+.fin-label { font-size: 11px; }
+.fin-amount { margin-top: 2px; font-size: 16px; }
+.fin-rose .fin-amount { font-size: 13px; }
+.fin-banner { padding: 9px 10px; gap: 8px; border-radius: 10px; }
+.fin-banner-val { font-size: 18px; }
+.fin-banner > svg { width: 23px; height: 23px; flex-shrink: 0; }
+.fin-row { gap: 8px; padding: 6px 8px; border-radius: 9px; font-size: 12px; }
+.fin-row-amt { font-size: 12.5px; }
+.links-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; align-content: start; }
+.quick-tile { gap: 5px; padding: 8px 4px; border-radius: 10px; }
+.quick-ico { width: 32px; height: 32px; border-radius: 9px; }
+.quick-ico svg { width: 18px; height: 18px; }
+.quick-name { font-size: 10.5px; }
+.app-footer { padding: 3px 2px; font-size: 10.5px; gap: 5px; }
+.empty-state { padding: 10px; font-size: 12px; }
+
+.bottom-nav { padding: 6px 8px calc(6px + env(safe-area-inset-bottom,0px)); }
+.bottom-nav-inner { padding: 4px; gap: 2px; border-radius: 16px; }
+.nav-item { padding: 5px 2px; gap: 2px; border-radius: 11px; font-size: 10.5px; }
+.nav-item span { font-size: 10.5px; }
+.nav-item svg { width: 17px; height: 17px; }
+
+@media (max-width: 860px) {
+  .topbar { flex-wrap: nowrap; align-items: center; gap: 6px; }
+  .topbar-actions { flex: 1; min-width: 0; flex-wrap: nowrap; align-items: center; gap: 6px; }
+  .search-wrap, .search-wrap:focus-within { flex: 1; width: auto; min-width: 0; height: 30px; font-size: 11.5px; }
+  .search-wrap input { font-size: 11.5px; }
+  .brand-sub { display: none; }
+  .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .kpi-arrow { display: none; }
+}
+@media (max-width: 560px) {
+  .app-shell { padding: 6px 6px 76px; gap: 7px; }
+  .hero-inner { padding: 7px 8px; gap: 6px; }
+  .brand-my, .brand-pa { font-size: 18px; }
+  .brand-group { gap: 4px; }
+  .hero-content { flex-wrap: nowrap; gap: 6px; }
+  .weather-pill { padding: 5px 7px; gap: 5px; }
+  .kpi-card { padding: 7px 8px; gap: 6px; }
+  .bento-card { padding: 9px; }
+}
+@media (max-width: 379px) {
+  .app-shell { padding-left: 5px; padding-right: 5px; }
+  .topbar, .topbar-actions { gap: 5px; }
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 5px;
+  }
+  .hero-text { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1px 6px; }
+  .date-line { font-size: 11.5px; }
+  .slogan { font-size: 11px; }
+  .weather-pill { width: 100%; justify-content: flex-start; padding: 5px 8px; }
+  .weather-meta { flex: 1; flex-direction: row; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .kpi-card { padding: 7px 6px; gap: 5px; }
+  .kpi-val { font-size: 15px; }
+  .kpi-label { font-size: 10.5px; letter-spacing: -0.15px; }
+}
+[hidden] { display: none !important; }
+
+/* Susun atur telefon yang konsisten untuk 360px–430px */
+@media (max-width: 430px) {
+  .hero-content { display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .hero-text { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1px 6px; }
+  .date-line { font-size: 11.5px; white-space: nowrap; }
+  .slogan { font-size: 11px; white-space: nowrap; }
+  .weather-pill { width: 100%; justify-content: flex-start; padding: 5px 8px; }
+  .weather-meta { flex: 1; flex-direction: row; justify-content: space-between; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .kpi-card { padding: 8px 10px; }
+}
+@media (max-width: 379px) {
+  .kpi-card { padding: 7px 8px; }
+}

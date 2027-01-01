@@ -74,33 +74,100 @@ function weatherCodeToIcon(code) {
 }
 
 async function loadWeather(meta) {
-  const tempEl = document.getElementById("weatherTemp");
-  const cityEl = document.getElementById("weatherCity");
-  const iconEl = document.getElementById("weatherIcon");
+  const pill = document.getElementById("weatherPill");
+  const fallback = meta.weatherFallback || {};
+  const setting = meta.weatherSetting || {};
+  const hours = setting.hours || [17, 18, 19];
+  const label = setting.label || "KRTU · 5–7 ptg";
+  const today = getMytParts().isoDate;
 
-  tempEl.textContent = meta.weatherFallback.tempC + "°C";
-  cityEl.textContent = meta.weatherFallback.city;
+  const render = (w, isFallback) => {
+    document.getElementById("weatherCity").textContent = label;
+    const hasData = typeof w.tempC === "number" && typeof w.precipitationProbability === "number";
+    const note = document.getElementById("weatherNote");
+    note.hidden = !isFallback;
+    note.textContent = isFallback
+      ? (hasData ? "Data simpanan" + (w.date ? " · " + formatMalayDate(w.date, false) : "") : "Ramalan tidak tersedia")
+      : "";
+    pill.classList.remove("wx-dry", "wx-risk", "wx-rain", "wx-unknown");
 
+    if (!hasData) {
+      document.getElementById("weatherTemp").textContent = "—";
+      document.getElementById("weatherIcon").textContent = "⛅";
+      document.getElementById("weatherRain").textContent = "";
+      document.getElementById("weatherStatus").textContent = "";
+      pill.classList.add("wx-unknown");
+      return;
+    }
+    const rain = w.precipitationProbability;
+    const status = rain < 30 ? "Kering" : rain < 60 ? "Berisiko lembap" : "Kemungkinan hujan";
+    pill.classList.add(rain < 30 ? "wx-dry" : rain < 60 ? "wx-risk" : "wx-rain");
+    document.getElementById("weatherTemp").textContent = Math.round(w.tempC) + "°C";
+    document.getElementById("weatherIcon").textContent = weatherCodeToIcon(w.weatherCode || 0);
+    document.getElementById("weatherRain").textContent = "Hujan " + Math.round(rain) + "%";
+    document.getElementById("weatherStatus").textContent = status;
+    pill.title = (setting.location || "KRTU, Subang") + " · 5:00 ptg – 7:00 ptg" +
+      (w.range ? " · " + w.range : "") + (isFallback ? " · data simpanan" : " · Open-Meteo");
+  };
+
+  const useFallback = () => {
+    // Do not present an older day's saved forecast as today's weather.
+    render(!fallback.date || fallback.date === today ? fallback : {}, true);
+  };
+  render({}, false);
+  document.getElementById("weatherStatus").textContent = "Memuatkan...";
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
   try {
     const { lat, lon } = meta.weatherCoords;
-    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&timezone=Asia%2FKuala_Lumpur";
-    const res = await fetch(url);
-    if (!res.ok) return;
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FKuala_Lumpur&forecast_days=1";
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error("Weather API unavailable");
     const json = await res.json();
-    if (json && json.current && typeof json.current.temperature_2m === "number") {
-      tempEl.textContent = Math.round(json.current.temperature_2m) + "°C";
-      iconEl.textContent = weatherCodeToIcon(json.current.weather_code);
-    }
+    const hourly = json.hourly;
+    const rows = hours.map((hour) => {
+      const key = today + "T" + String(hour).padStart(2, "0") + ":00";
+      const i = hourly.time.indexOf(key);
+      if (i < 0) throw new Error("Missing forecast hour");
+      const row = {
+        temp: hourly.temperature_2m[i],
+        rain: hourly.precipitation_probability[i],
+        code: hourly.weather_code[i],
+        time: key.slice(11)
+      };
+      if (![row.temp, row.rain, row.code].every((n) => typeof n === "number" && Number.isFinite(n))) {
+        throw new Error("Incomplete forecast");
+      }
+      return row;
+    });
+    const temps = rows.map((r) => r.temp);
+    render({
+      tempC: temps.reduce((sum, n) => sum + n, 0) / temps.length,
+      precipitationProbability: Math.max(...rows.map((r) => r.rain)),
+      weatherCode: Math.max(...rows.map((r) => r.code)),
+      range: rows.map((r) => r.time + " " + Math.round(r.temp) + "°C / " + Math.round(r.rain) + "%").join(", ")
+    }, false);
   } catch {
-    // keep fallback
+    useFallback();
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+function formatMalayDate(iso, withYear = true) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const days = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+  const months = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+  if (!withYear) return d + " " + months[m - 1];
+  return days[new Date(y, m - 1, d).getDay()] + ", " + d + " " + months[m - 1] + " " + y;
 }
 
 function renderHeader(data) {
   const myt = getMytParts();
   document.getElementById("brandSubtitle").textContent = data.meta.subtitle;
   document.getElementById("ownerAvatar").textContent = data.meta.initials;
-  document.getElementById("greetingText").textContent = myt.greeting + ", " + data.meta.ownerName + " 👋";
   document.getElementById("dateLine").textContent = myt.formattedDate;
   document.getElementById("sloganText").textContent = data.meta.slogan;
   document.getElementById("footerUpdated").textContent = "Kemas kini data: " + data.meta.lastUpdated;
@@ -175,7 +242,7 @@ function renderCalendar(data) {
     detailDateEl.textContent = selectedEvents[0].fullDate;
     detailTextEl.textContent = selectedEvents.map((e) => e.title + " — " + e.detail).join(" | ");
   } else {
-    detailDateEl.textContent = state.selectedDate;
+    detailDateEl.textContent = formatMalayDate(state.selectedDate);
     detailTextEl.textContent = "Tiada acara berjadual pada tarikh ini.";
   }
 }

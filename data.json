@@ -7,13 +7,25 @@
     "slogan": "Fokus, Siap, Gerak.",
     "lastUpdated": "2 Januari 2027",
     "weatherFallback": {
-      "tempC": 27,
-      "city": "Shah Alam",
-      "condition": "Berawan"
+      "date": "2027-01-02",
+      "city": "KRTU · 5–7 ptg",
+      "tempC": 29,
+      "precipitationProbability": 67,
+      "weatherCode": 51,
+      "condition": "Kemungkinan hujan"
     },
     "weatherCoords": {
-      "lat": 3.0738,
-      "lon": 101.5183
+      "lat": 3.1289,
+      "lon": 101.5514
+    },
+    "weatherSetting": {
+      "label": "KRTU · 5–7 ptg",
+      "location": "Kelab Rekreasi Tentera Udara (KRTU), Subang",
+      "hours": [
+        17,
+        18,
+        19
+      ]
     }
   },
   "kpis": {
