@@ -1767,3 +1767,34 @@ body.sheet-open { overflow: hidden; }
 
 .site-updated { max-width: 100%; }
 #siteUpdatedText { display: block; }
+
+/* PWA: ruang selamat untuk aplikasi yang dipasang */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    overscroll-behavior-y: contain;
+  }
+  .app-shell {
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+    padding-left: calc(10px + env(safe-area-inset-left, 0px));
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav {
+    padding-right: calc(8px + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(8px + env(safe-area-inset-left, 0px));
+  }
+  .sheet-backdrop {
+    max-height: 100dvh;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    padding-right: calc(10px + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(10px + env(safe-area-inset-left, 0px));
+  }
+  .sheet-panel {
+    max-height: 100%;
+  }
+}
