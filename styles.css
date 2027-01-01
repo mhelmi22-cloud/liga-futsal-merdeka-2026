@@ -1764,3 +1764,6 @@ body.sheet-open { overflow: hidden; }
 @media (min-width: 720px) {
   .sheet-backdrop { align-items: center; }
 }
+
+.site-updated { max-width: 100%; }
+#siteUpdatedText { display: block; }

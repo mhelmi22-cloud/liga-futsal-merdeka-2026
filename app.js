@@ -605,7 +605,7 @@ function renderRecentUpdates(data) {
 function renderSiteUpdated(data) {
   const text = data.channelUpdates?.siteLastUpdated || "";
   const el = document.getElementById("siteUpdatedText");
-  if (el && text) el.textContent = "Kemas kini: " + text;
+  if (el && text) el.innerHTML = "Kemas kini:<br>" + escapeHtml(text);
   const sources = data.channelUpdates?.sources || {};
   const map = {
     srcWaBizTime: sources.waBusiness,
