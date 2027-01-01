@@ -1239,3 +1239,5 @@ html, body {
     font-size: 0.64rem;
   }
 }
+
+[hidden] { display: none !important; }
