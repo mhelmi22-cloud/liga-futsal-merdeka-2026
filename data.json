@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "brand": "MyPA",
+    "subtitle": "Pusat Kerja Peribadi",
+    "ownerName": "Mohammad Helmi",
+    "initials": "MH",
+    "slogan": "Fokus, Siap, Gerak.",
+    "lastUpdated": "2 Januari 2027",
+    "weatherFallback": {
+      "tempC": 27,
+      "city": "Shah Alam",
+      "condition": "Berawan"
+    },
+    "weatherCoords": {
+      "lat": 3.0738,
+      "lon": 101.5183
+    }
+  },
+  "kpis": {
+    "nearestDate": "4 Jan",
+    "nearestDateSub": "Mula dokumen JPS",
+    "balanceValue": "RM21,000",
+    "balanceLabel": "Baki Rantau Panjang"
+  },
+  "calendar": {
+    "year": 2027,
+    "month": 1,
+    "monthLabel": "Januari 2027",
+    "events": [
+      {
+        "date": "2027-01-01",
+        "dayLabel": "1 Jan",
+        "fullDate": "Jumaat, 1 Januari 2027",
+        "title": "Tahun Baharu",
+        "time": "Sepanjang hari",
+        "type": "holiday",
+        "color": "purple",
+        "detail": "Cuti umum di Selangor dan beberapa negeri lain."
+      },
+      {
+        "date": "2027-01-04",
+        "dayLabel": "4 Jan",
+        "fullDate": "Isnin, 4 Januari 2027",
+        "title": "Mula Beli Dokumen Tender JPS",
+        "time": "4–25 Jan",
+        "type": "tender",
+        "color": "amber",
+        "detail": "JPS Sungai Bertam, Batang Kali — RM280 dalam talian."
+      },
+      {
+        "date": "2027-01-06",
+        "dayLabel": "6 Jan",
+        "fullDate": "Rabu, 6 Januari 2027",
+        "title": "Israk Mikraj",
+        "time": "Cuti Tentatif",
+        "type": "holiday",
+        "color": "purple",
+        "detail": "Cuti tentatif di Kedah, N. Sembilan, Perlis & Terengganu."
+      },
+      {
+        "date": "2027-01-09",
+        "dayLabel": "9 Jan",
+        "fullDate": "Sabtu, 9 Januari 2027",
+        "title": "Acara Parkir SSHR (Antenatal Class)",
+        "time": "08:30 – 15:00",
+        "type": "parking",
+        "color": "cyan",
+        "detail": "Kadar parkir rata RM5 untuk peserta berdaftar."
+      },
+      {
+        "date": "2027-01-19",
+        "dayLabel": "19 Jan",
+        "fullDate": "Selasa, 19 Januari 2027",
+        "title": "Taklimat Hospital Pasir Gudang",
+        "time": "09:00 – 13:00",
+        "type": "parking",
+        "color": "green",
+        "detail": "Lawatan tapak pengurusan parkir, Auditorium Aras 2."
+      },
+      {
+        "date": "2027-01-22",
+        "dayLabel": "22 Jan",
+        "fullDate": "Jumaat, 22 Januari 2027",
+        "title": "Thaipusam",
+        "time": "Cuti Selangor",
+        "type": "holiday",
+        "color": "purple",
+        "detail": "Cuti umum di negeri Selangor."
+      },
+      {
+        "date": "2027-01-25",
+        "dayLabel": "25 Jan",
+        "fullDate": "Isnin, 25 Januari 2027",
+        "title": "Akhir Beli Dokumen Tender JPS",
+        "time": "Hari terakhir",
+        "type": "tender",
+        "color": "amber",
+        "detail": "Tarikh tutup pembelian dokumen JPS Sungai Bertam."
+      },
+      {
+        "date": "2027-01-26",
+        "dayLabel": "26 Jan",
+        "fullDate": "Selasa, 26 Januari 2027",
+        "title": "Tutup Tender JPS Sungai Bertam",
+        "time": "12:00 tgh hari",
+        "type": "tender",
+        "color": "rose",
+        "detail": "Tarikh tutup penghantaran JPS/N/SEL/S/16/2026 (CP)."
+      },
+      {
+        "date": "2027-01-30",
+        "dayLabel": "30 Jan",
+        "fullDate": "Sabtu, 30 Januari 2027",
+        "title": "Acara Parkir SSHR (CME)",
+        "time": "08:15 – 12:45",
+        "type": "parking",
+        "color": "cyan",
+        "detail": "First Minute Matters CME — kadar parkir rata RM5."
+      }
+    ]
+  },
+  "importantDates": [
+    {
+      "day": "4",
+      "month": "Jan",
+      "title": "Mula Dokumen JPS",
+      "sub": "Beli dalam talian RM280 (4–25 Jan)",
+      "tone": "blue"
+    },
+    {
+      "day": "6",
+      "month": "Jan",
+      "title": "Israk Mikraj",
+      "sub": "Cuti Tentatif: Kedah, N. Sembilan, Perlis, Terengganu",
+      "tone": "purple"
+    },
+    {
+      "day": "9",
+      "month": "Jan",
+      "title": "Acara Parkir SSHR",
+      "sub": "Antenatal Class · 8:30 pagi · Kadar rata RM5",
+      "tone": "cyan"
+    },
+    {
+      "day": "19",
+      "month": "Jan",
+      "title": "Taklimat Hospital Pasir Gudang",
+      "sub": "9:00 pagi · Auditorium Aras 2",
+      "tone": "green"
+    },
+    {
+      "day": "22",
+      "month": "Jan",
+      "title": "Thaipusam",
+      "sub": "Cuti umum: Selangor",
+      "tone": "purple"
+    },
+    {
+      "day": "26",
+      "month": "Jan",
+      "title": "Tutup Tender JPS",
+      "sub": "JPS Sungai Bertam · 12:00 tengah hari",
+      "tone": "rose"
+    },
+    {
+      "day": "30",
+      "month": "Jan",
+      "title": "Acara Parkir SSHR",
+      "sub": "CME · 8:15 pagi · Kadar rata RM5",
+      "tone": "cyan"
+    }
+  ],
+  "checklist": [
+    {
+      "id": "do",
+      "title": "Kemas kini kaedah bayaran DigitalOcean",
+      "detail": "DigitalOcean (Bil Disember USD 6.48) gagal dicaj pada 1 Jan 2027.",
+      "group": "Bil",
+      "urgency": "Segera",
+      "badge": "Segera"
+    },
+    {
+      "id": "pbb",
+      "title": "Sahkan ansuran kenderaan Public Bank",
+      "detail": "Public Bank (Semak ansuran kenderaan) — abaikan jika sudah dibayar.",
+      "group": "Bil",
+      "urgency": "Segera",
+      "badge": "Segera"
+    },
+    {
+      "id": "celcom",
+      "title": "Sahkan bayaran CelcomDigi (RM109.41)",
+      "detail": "Tarikh akhir 31 Dis 2026 — semak resit bayaran.",
+      "group": "Bil",
+      "urgency": "Segera",
+      "badge": "Segera"
+    },
+    {
+      "id": "jps",
+      "title": "Beli dokumen tender JPS Sungai Bertam",
+      "detail": "Mula Isnin, 4 Jan hingga 25 Jan · RM280 dalam talian (bawa PPK, SPKK, UPENS, LHDN TCC).",
+      "group": "Tender",
+      "urgency": "Menunggu",
+      "badge": "4 Jan"
+    },
+    {
+      "id": "spotify",
+      "title": "Semak bayaran Spotify Premium Family",
+      "detail": "Notis bayaran pengurus akaun gagal (23 Dis 2026).",
+      "group": "Bil",
+      "urgency": "Menunggu",
+      "badge": "Bil"
+    },
+    {
+      "id": "atome",
+      "title": "Semak notis tunggakan ATOME PayLater",
+      "detail": "Notis susulan 27 Dis 2026 — sahkan status akaun.",
+      "group": "Bil",
+      "urgency": "Menunggu",
+      "badge": "Bil"
+    },
+    {
+      "id": "sshr",
+      "title": "Semak persiapan parkir SSHR (9 & 30 Jan)",
+      "detail": "Antenatal Class 9 Jan & CME 30 Jan · kadar rata RM5 peserta berdaftar.",
+      "group": "Parkir",
+      "urgency": "Menunggu",
+      "badge": "9 Jan"
+    },
+    {
+      "id": "hpg",
+      "title": "Sahkan kehadiran taklimat Hospital Pasir Gudang",
+      "detail": "Selasa, 19 Jan 2027 · 9:00 pagi – 1:00 tgh hari, Auditorium Aras 2.",
+      "group": "Parkir",
+      "urgency": "Menunggu",
+      "badge": "19 Jan"
+    },
+    {
+      "id": "mof",
+      "title": "Rancang pembaharuan MOF Fasurefa",
+      "detail": "Sijil tamat 25 Jun 2027 — digalakkan baharu 6 bulan lebih awal.",
+      "group": "Syarikat",
+      "urgency": "Menunggu",
+      "badge": "Syarikat"
+    }
+  ],
+  "projects": [
+    {
+      "id": "sepang",
+      "title": "Parking Selgate Sepang",
+      "category": "Parkir",
+      "status": "Hendak bermula",
+      "detail": "LOA 5 tahun · Sewa tetap RM21,000/bulan · Bot khas aktif.",
+      "progress": null,
+      "tone": "emerald"
+    },
+    {
+      "id": "jps-bertam",
+      "title": "Tender JPS Sungai Bertam, Batang Kali",
+      "category": "Tender",
+      "status": "Dokumen 4–25 Jan",
+      "detail": "JPS/N/SEL/S/16/2026 (CP) · Dokumen RM280 · Tutup 26 Jan.",
+      "progress": null,
+      "tone": "amber"
+    },
+    {
+      "id": "rantau-panjang",
+      "title": "Subkontrak Rantau Panjang, Klang",
+      "category": "Projek",
+      "status": "Baki RM21,000",
+      "detail": "Nilai kontrak RM28,000 · Sudah dibayar RM7,000 (25%).",
+      "progress": 25,
+      "tone": "blue"
+    },
+    {
+      "id": "siling-pvc",
+      "title": "Siling PVC Garaj Rumah Dato' Fairus",
+      "category": "Projek",
+      "status": "Menunggu keputusan",
+      "detail": "Kontraktor Siling PVC (RM10,450) · Sebut harga QUO #176/2026.",
+      "progress": null,
+      "tone": "purple"
+    },
+    {
+      "id": "jambatan-semenyih",
+      "title": "Lukisan As-Built Jambatan Semenyih",
+      "category": "Todoist",
+      "status": "Belum selesai",
+      "detail": "Perlu susulan dan maklum balas lukisan as-built.",
+      "progress": null,
+      "tone": "slate"
+    },
+    {
+      "id": "amet-zinger",
+      "title": "Amet Zinger: Bentang Sistem OrderKu",
+      "category": "Todoist",
+      "status": "Belum selesai",
+      "detail": "Pembentangan sistem OrderKu kepada Mirul.",
+      "progress": null,
+      "tone": "slate"
+    },
+    {
+      "id": "jnt-wa",
+      "title": "J&T: Setup Sistem WhatsApp",
+      "category": "Todoist",
+      "status": "Belum selesai",
+      "detail": "Penyediaan aliran kerja sistem WhatsApp.",
+      "progress": null,
+      "tone": "slate"
+    },
+    {
+      "id": "alia-restoran",
+      "title": "Alia Restoran: Setup Sistem",
+      "category": "Todoist",
+      "status": "Belum selesai",
+      "detail": "Penyediaan sistem tempahan pelanggan.",
+      "progress": null,
+      "tone": "slate"
+    }
+  ],
+  "finance": {
+    "contract": {
+      "label": "Kontrak Rantau Panjang",
+      "total": "RM28,000",
+      "paid": "RM7,000",
+      "paidPct": 25,
+      "balance": "RM21,000",
+      "note": "Dibayar 15 Dis (RM2,000) & 17 Dis (RM5,000)"
+    },
+    "billsToCheck": [
+      {
+        "label": "DigitalOcean (Bil Disember)",
+        "amount": "USD 6.48",
+        "note": "Gagal dicaj · kemas kini bayaran"
+      },
+      {
+        "label": "CelcomDigi",
+        "amount": "RM109.41",
+        "note": "Tarikh akhir 31 Dis · sahkan resit"
+      }
+    ],
+    "otherVerified": [
+      {
+        "label": "Kontraktor Siling PVC (QUO #176/2026)",
+        "amount": "RM10,450",
+        "status": "Menunggu keputusan"
+      },
+      {
+        "label": "Yuran Dokumen Tender JPS Sg Bertam",
+        "amount": "RM280",
+        "status": "Mula 4 Jan 2027"
+      }
+    ]
+  },
+  "quickLinks": [
+    {
+      "name": "Google Drive",
+      "url": "https://drive.google.com",
+      "icon": "drive",
+      "accent": "#34a853"
+    },
+    {
+      "name": "Calendar",
+      "url": "https://calendar.google.com",
+      "icon": "calendar",
+      "accent": "#4285f4"
+    },
+    {
+      "name": "Perolehan Selangor",
+      "url": "https://perolehan.selangor.gov.my/?type=tenders",
+      "icon": "gov",
+      "accent": "#a855f7"
+    },
+    {
+      "name": "Tender Selangor",
+      "url": "https://tender.selangor.my/",
+      "icon": "tender",
+      "accent": "#38bdf8"
+    },
+    {
+      "name": "Tender JPS Bertam",
+      "url": "https://perolehan.selangor.gov.my/tenders/88567",
+      "icon": "doc",
+      "accent": "#f59e0b"
+    },
+    {
+      "name": "Bil DigitalOcean",
+      "url": "https://cloud.digitalocean.com/account/billing",
+      "icon": "cloud",
+      "accent": "#0080ff"
+    },
+    {
+      "name": "Platinum Commuter",
+      "url": "https://platinumcommuter.my",
+      "icon": "car",
+      "accent": "#10b981"
+    }
+  ]
+}

@@ -1,179 +1,338 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kejohanan Liga Futsal Merdeka 2026 | Piala YBhg. Dato Fairus</title>
-
-<meta name="description"
-content="Laman rasmi Kejohanan Liga Futsal Merdeka 2026 Piala YBhg. Dato Fairus. Jadual, keputusan, kedudukan kumpulan dan statistik kejohanan.">
-
-<meta name="keywords"
-content="Liga Futsal Merdeka, Dato Fairus Cup, Futsal Selangor, Jadual Futsal, Standing Futsal">
-
-<meta name="author"
-content="Dato Fairus Cup">
-
-<!-- Open Graph -->
-
-<meta property="og:type" content="website">
-
-<meta property="og:title"
-content="🏆 Kejohanan Liga Futsal Merdeka 2026">
-
-<meta property="og:description"
-content="Laman rasmi kejohanan. Semak jadual, keputusan, kedudukan kumpulan dan perlawanan seterusnya.">
-
-<meta property="og:image"
-content="https://datofairuscup.com/assets/images/poster.jpeg">
-
-<meta property="og:url"
-content="https://datofairuscup.com">
-
-<meta property="og:site_name"
-content="Dato Fairus Cup">
-
-<!-- Twitter -->
-
-<meta name="twitter:card"
-content="summary_large_image">
-
-<meta name="twitter:title"
-content="Kejohanan Liga Futsal Merdeka 2026">
-
-<meta name="twitter:description"
-content="Jadual • Standing • Result • Live Tournament">
-
-<meta name="twitter:image"
-content="https://datofairuscup.com/assets/images/poster.jpeg">
-
-<link rel="icon"
-href="assets/images/logo.png">
-
-<link rel="stylesheet"
-href="assets/css/style.css?v=20">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#090d16" />
+  <title>MyPA · Pusat Kerja Peribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-<nav>
+  <div class="app-shell">
+    <!-- Hero Banner + Top Navigation -->
+    <header class="hero-card">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-    <a href="#">Home</a>
+      <div class="hero-inner">
+        <div class="topbar">
+          <div class="brand-group">
+            <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" title="Kembali ke Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h12"/></svg>
+            </button>
+            <div class="brand-title">
+              <span class="brand-my">My</span><span class="brand-pa">PA</span>
+              <span class="brand-sub" id="brandSubtitle">Pusat Kerja Peribadi</span>
+            </div>
+          </div>
 
-    <a href="#standing">Table</a>
-
-    <a href="#result">Result</a>
-
-    <a href="#nextmatch">Next</a>
-
-    <a href="#schedule">Schedule</a>
-
-</nav>
-
-<header class="hero">
-
-    <img src="assets/images/poster.jpeg"
-         alt="Liga Futsal Merdeka 2026"
-         class="hero-poster">
-
-</header>
-
-
-
-<!-- ================= STANDING ================= -->
-
-<section class="container" id="standing">
-
-    <div class="grid">
-
-        <div class="card">
-
-            <h3>🏆 Group A</h3>
-
-            <div id="groupA">
-                Loading...
+          <div class="topbar-actions">
+            <div class="search-wrap" id="searchWrap">
+              <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+              <input type="search" id="quickSearch" placeholder="Cari tugasan atau projek..." autocomplete="off" />
+              <button class="search-clear" id="searchClear" aria-label="Padam carian" hidden>&times;</button>
             </div>
 
+            <button class="icon-btn bell-btn" id="urgentBellBtn" title="Lihat tindakan segera" aria-label="Tindakan segera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="bell-badge" id="urgentBadge">3</span>
+            </button>
+
+            <div class="avatar-pill" id="ownerAvatar" title="Mohammad Helmi">MH</div>
+          </div>
         </div>
 
-        <div class="card">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 class="greeting" id="greetingText">Selamat Pagi, Mohammad Helmi 👋</h1>
+            <p class="date-line" id="dateLine">Sabtu, 2 Januari 2027 (MYT)</p>
+            <p class="slogan"><span class="quote-mark">“</span><span id="sloganText">Fokus, Siap, Gerak.</span><span class="quote-mark">”</span></p>
+          </div>
 
-            <h3>🏆 Group B</h3>
-
-            <div id="groupB">
-                Loading...
+          <div class="weather-pill" id="weatherPill" title="Cuaca semasa Shah Alam">
+            <div class="weather-icon" id="weatherIcon" aria-hidden="true">⛅</div>
+            <div class="weather-meta">
+              <span class="weather-temp" id="weatherTemp">27°C</span>
+              <span class="weather-city" id="weatherCity">Shah Alam</span>
             </div>
-
+          </div>
         </div>
+      </div>
+    </header>
 
+    <!-- Search Active Banner -->
+    <div class="search-banner" id="searchBanner" hidden>
+      <span id="searchBannerText"></span>
+      <button class="link-btn" id="clearSearchBannerBtn">Tunjuk semua</button>
     </div>
 
-</section>
+    <!-- 4 Glowing KPI Cards -->
+    <section class="kpi-grid" aria-label="Ringkasan Utama">
+      <button class="kpi-card kpi-blue" data-jump="Projek">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val" id="kpiProjects">8</div>
+          <div class="kpi-label">Kerja Berjalan</div>
+        </div>
+        <span class="kpi-arrow">›</span>
+      </button>
 
+      <button class="kpi-card kpi-amber" data-jump="Tugasan">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8.5 12.5 2.5 2.5 5-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val" id="kpiOpenTasks">9</div>
+          <div class="kpi-label">Tindakan Terbuka</div>
+        </div>
+        <span class="kpi-arrow">›</span>
+      </button>
 
-<!-- ================= RESULT ================= -->
+      <button class="kpi-card kpi-purple" data-jump="Kalendar">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val" id="kpiNearestDate">4 Jan</div>
+          <div class="kpi-label">Tarikh Terdekat</div>
+        </div>
+        <span class="kpi-arrow">›</span>
+      </button>
 
-<section class="container" id="result">
+      <button class="kpi-card kpi-emerald" data-jump="Kewangan">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-val" id="kpiBalance">RM21,000</div>
+          <div class="kpi-label">Baki Rantau Panjang</div>
+        </div>
+        <span class="kpi-arrow">›</span>
+      </button>
+    </section>
 
-    <div class="card">
-
-        <h3>⚽ Keputusan</h3>
-
-        <div id="resultList">
-            Loading...
+    <!-- Main 2-Column Bento Grid -->
+    <main class="bento-grid" id="bentoGrid">
+      <!-- Card 1: Kalendar Januari 2027 -->
+      <article class="bento-card" data-section="Kalendar">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            <h2 id="calMonthTitle">Januari 2027</h2>
+          </div>
+          <span class="card-meta">Klik tarikh</span>
         </div>
 
-    </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>I</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>A</span>
+        </div>
+        <div class="cal-days" id="calDaysGrid"></div>
 
-</section>
+        <div class="cal-detail-box" id="calDetailBox">
+          <div class="cal-detail-date" id="calDetailDate">Pilih tarikh</div>
+          <div class="cal-detail-text" id="calDetailText">Tiada acara khusus pada tarikh ini.</div>
+        </div>
+      </article>
 
-
-<!-- ================= NEXT MATCH ================= -->
-
-<section class="container" id="nextmatch">
-
-    <div class="card">
-
-        <h3>📅 Perlawanan Seterusnya</h3>
-
-        <div id="nextMatch">
-            Loading...
+      <!-- Card 2: Jadual & Tarikh Terdekat -->
+      <article class="bento-card" data-section="Kalendar">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            </span>
+            <h2>Jadual &amp; Tarikh Terdekat</h2>
+          </div>
+          <span class="card-meta">Jan 2027</span>
         </div>
 
-    </div>
+        <div class="timeline-list" id="timelineList"></div>
+      </article>
 
-</section>
-
-
-<!-- ================= SCHEDULE ================= -->
-
-<section class="container" id="schedule">
-
-    <div class="card">
-
-        <h3>📋 Jadual Penuh</h3>
-
-        <div id="scheduleList">
-            Loading...
+      <!-- Card 3: Fokus Minggu Ini / Checklist -->
+      <article class="bento-card" data-section="Tugasan">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>
+            </span>
+            <h2>Fokus Minggu Ini</h2>
+          </div>
+          <button class="ghost-btn" id="resetChecksBtn" title="Set semula tanda tempatan">Set semula</button>
         </div>
 
+        <div class="filter-row" id="taskFilterRow">
+          <button class="chip active" data-task-filter="Semua">Semua</button>
+          <button class="chip" data-task-filter="Segera">Segera</button>
+          <button class="chip" data-task-filter="Menunggu">Menunggu</button>
+          <button class="chip" data-task-filter="Selesai">Selesai</button>
+        </div>
+
+        <div class="checklist-wrap" id="checklistWrap"></div>
+      </article>
+
+      <!-- Card 4: Kemajuan Minggu Ini (Donut Chart) -->
+      <article class="bento-card" data-section="Tugasan">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 7h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2>Kemajuan Minggu Ini</h2>
+          </div>
+          <span class="card-meta" id="progressSyncNote">Disimpan tempatan</span>
+        </div>
+
+        <div class="donut-layout">
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 140 140" aria-label="Carta kemajuan tugasan">
+              <circle class="donut-track" cx="70" cy="70" r="54" />
+              <circle class="donut-seg seg-waiting" id="segWaiting" cx="70" cy="70" r="54" />
+              <circle class="donut-seg seg-urgent" id="segUrgent" cx="70" cy="70" r="54" />
+              <circle class="donut-seg seg-done" id="segDone" cx="70" cy="70" r="54" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct" id="donutPct">0%</span>
+              <span class="donut-sub">selesai</span>
+            </div>
+          </div>
+
+          <div class="donut-stats">
+            <div class="donut-headline" id="donutHeadline">0 / 9 selesai</div>
+            <div class="stat-row">
+              <span class="stat-dot dot-done"></span>
+              <span class="stat-name">Selesai</span>
+              <strong class="stat-num" id="statDone">0</strong>
+            </div>
+            <div class="stat-row">
+              <span class="stat-dot dot-urgent"></span>
+              <span class="stat-name">Segera</span>
+              <strong class="stat-num" id="statUrgent">3</strong>
+            </div>
+            <div class="stat-row">
+              <span class="stat-dot dot-waiting"></span>
+              <span class="stat-name">Menunggu</span>
+              <strong class="stat-num" id="statWaiting">6</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Projek & Kerja Berjalan -->
+      <article class="bento-card" data-section="Projek">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </span>
+            <h2>Projek &amp; Kerja Berjalan</h2>
+          </div>
+          <span class="card-meta" id="projectCountMeta">8 aktif</span>
+        </div>
+
+        <div class="filter-row" id="projectFilterRow">
+          <button class="chip active" data-proj-filter="Semua">Semua</button>
+          <button class="chip" data-proj-filter="Parkir">Parkir</button>
+          <button class="chip" data-proj-filter="Tender">Tender</button>
+          <button class="chip" data-proj-filter="Projek">Projek</button>
+          <button class="chip" data-proj-filter="Todoist">Todoist</button>
+        </div>
+
+        <div class="projects-list" id="projectsList"></div>
+      </article>
+
+      <!-- Card 6: Cuti & Tarikh Penting -->
+      <article class="bento-card" data-section="Projek">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
+            </span>
+            <h2>Cuti &amp; Tarikh Penting</h2>
+          </div>
+          <span class="card-meta">Januari 2027</span>
+        </div>
+
+        <div class="dates-list" id="importantDatesList"></div>
+      </article>
+
+      <!-- Card 7: Ringkasan Kewangan & Bil Sebenar -->
+      <article class="bento-card" data-section="Kewangan">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
+            </span>
+            <h2>Ringkasan Kewangan &amp; Bil</h2>
+          </div>
+          <span class="card-meta">Angka disahkan</span>
+        </div>
+
+        <div class="finance-wrap" id="financeWrap"></div>
+      </article>
+
+      <!-- Card 8: Pautan Pantas -->
+      <article class="bento-card" data-section="Pautan">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round"/></svg>
+            </span>
+            <h2>Pautan Pantas</h2>
+          </div>
+          <span class="card-meta">Portal &amp; Kerja</span>
+        </div>
+
+        <div class="links-grid" id="quickLinksGrid"></div>
+      </article>
+    </main>
+
+    <footer class="app-footer">
+      <span>MyPA · Pusat Kerja Peribadi</span>
+      <span id="footerUpdated">Kemas kini data: 2 Januari 2027</span>
+    </footer>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" data-tab="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-tab="Kalendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Kalendar</span>
+      </button>
+      <button class="nav-item" data-tab="Tugasan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8.5 12.5 2.5 2.5 5-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Tugasan</span>
+      </button>
+      <button class="nav-item" data-tab="Projek">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Projek</span>
+      </button>
+      <button class="nav-item" data-tab="Kewangan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"/></svg>
+        <span>Kewangan</span>
+      </button>
+      <button class="nav-item" data-tab="Pautan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round"/></svg>
+        <span>Pautan</span>
+      </button>
     </div>
+  </nav>
 
-</section>
-
-
-<footer>
-
-    Liga Futsal Merdeka 2026 ©
-
-</footer>
-
-<script src="assets/js/api.js"></script>
-
-<script src="assets/js/app.js"></script>
-
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,556 @@
+const STORAGE_KEY = "mypa_checked_v1";
+
+const state = {
+  data: null,
+  activeTab: "Dashboard",
+  taskFilter: "Semua",
+  projectFilter: "Semua",
+  searchQuery: "",
+  selectedDate: null,
+  checked: loadChecked()
+};
+
+function loadChecked() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveChecked() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checked));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function getMytParts() {
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kuala_Lumpur",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hour12: false
+  });
+  const parts = {};
+  for (const p of fmt.formatToParts(now)) {
+    parts[p.type] = p.value;
+  }
+  const hour = Number(parts.hour);
+  const isoDate = parts.year + "-" + parts.month + "-" + parts.day;
+
+  const malayDays = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+  const malayMonths = [
+    "Januari", "Februari", "Mac", "April", "Mei", "Jun",
+    "Julai", "Ogos", "September", "Oktober", "November", "Disember"
+  ];
+  const localRef = new Date(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+  const formattedDate =
+    malayDays[localRef.getDay()] + ", " +
+    Number(parts.day) + " " +
+    malayMonths[Number(parts.month) - 1] + " " +
+    parts.year + " (MYT)";
+
+  let greeting = "Selamat Pagi";
+  if (hour >= 12 && hour < 15) greeting = "Selamat Tengah Hari";
+  else if (hour >= 15 && hour < 19) greeting = "Selamat Petang";
+  else if (hour >= 19 || hour < 5) greeting = "Selamat Malam";
+
+  return { hour, isoDate, formattedDate, greeting };
+}
+
+function weatherCodeToIcon(code) {
+  if (code === 0) return "☀️";
+  if (code <= 3) return "⛅";
+  if (code <= 48) return "🌫️";
+  if (code <= 67) return "🌧️";
+  if (code <= 82) return "🌦️";
+  return "⛈️";
+}
+
+async function loadWeather(meta) {
+  const tempEl = document.getElementById("weatherTemp");
+  const cityEl = document.getElementById("weatherCity");
+  const iconEl = document.getElementById("weatherIcon");
+
+  tempEl.textContent = meta.weatherFallback.tempC + "°C";
+  cityEl.textContent = meta.weatherFallback.city;
+
+  try {
+    const { lat, lon } = meta.weatherCoords;
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&timezone=Asia%2FKuala_Lumpur";
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json && json.current && typeof json.current.temperature_2m === "number") {
+      tempEl.textContent = Math.round(json.current.temperature_2m) + "°C";
+      iconEl.textContent = weatherCodeToIcon(json.current.weather_code);
+    }
+  } catch {
+    // keep fallback
+  }
+}
+
+function renderHeader(data) {
+  const myt = getMytParts();
+  document.getElementById("brandSubtitle").textContent = data.meta.subtitle;
+  document.getElementById("ownerAvatar").textContent = data.meta.initials;
+  document.getElementById("greetingText").textContent = myt.greeting + ", " + data.meta.ownerName + " 👋";
+  document.getElementById("dateLine").textContent = myt.formattedDate;
+  document.getElementById("sloganText").textContent = data.meta.slogan;
+  document.getElementById("footerUpdated").textContent = "Kemas kini data: " + data.meta.lastUpdated;
+
+  document.getElementById("kpiProjects").textContent = String(data.projects.length);
+  document.getElementById("kpiNearestDate").textContent = data.kpis.nearestDate;
+  document.getElementById("kpiBalance").textContent = data.kpis.balanceValue;
+
+  loadWeather(data.meta);
+}
+
+function renderCalendar(data) {
+  const myt = getMytParts();
+  const { year, month, monthLabel, events } = data.calendar;
+  document.getElementById("calMonthTitle").textContent = monthLabel;
+
+  const eventMap = new Map();
+  for (const ev of events) {
+    if (!eventMap.has(ev.date)) eventMap.set(ev.date, []);
+    eventMap.get(ev.date).push(ev);
+  }
+
+  if (!state.selectedDate) {
+    state.selectedDate = eventMap.has(myt.isoDate) ? myt.isoDate : (events[1]?.date || myt.isoDate);
+  }
+
+  const firstDay = new Date(year, month - 1, 1);
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+
+  const grid = document.getElementById("calDaysGrid");
+  grid.innerHTML = "";
+
+  for (let i = 0; i < startOffset; i++) {
+    const empty = document.createElement("div");
+    empty.className = "cal-cell empty";
+    grid.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = year + "-" + String(month).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+    const dayEvents = eventMap.get(iso) || [];
+    const btn = document.createElement("button");
+    btn.className = "cal-cell";
+    if (iso === myt.isoDate) btn.classList.add("is-today");
+    if (iso === state.selectedDate) btn.classList.add("is-selected");
+
+    const num = document.createElement("span");
+    num.textContent = String(d);
+    btn.appendChild(num);
+
+    const dots = document.createElement("span");
+    dots.className = "cal-dots";
+    for (const ev of dayEvents.slice(0, 3)) {
+      const dot = document.createElement("span");
+      dot.className = "cal-dot dot-" + (ev.color || "cyan");
+      dots.appendChild(dot);
+    }
+    btn.appendChild(dots);
+
+    btn.addEventListener("click", () => {
+      state.selectedDate = iso;
+      renderCalendar(data);
+    });
+    grid.appendChild(btn);
+  }
+
+  const detailDateEl = document.getElementById("calDetailDate");
+  const detailTextEl = document.getElementById("calDetailText");
+  const selectedEvents = eventMap.get(state.selectedDate) || [];
+  if (selectedEvents.length > 0) {
+    detailDateEl.textContent = selectedEvents[0].fullDate;
+    detailTextEl.textContent = selectedEvents.map((e) => e.title + " — " + e.detail).join(" | ");
+  } else {
+    detailDateEl.textContent = state.selectedDate;
+    detailTextEl.textContent = "Tiada acara berjadual pada tarikh ini.";
+  }
+}
+
+function renderTimeline(data) {
+  const wrap = document.getElementById("timelineList");
+  wrap.innerHTML = "";
+  const colorMap = {
+    purple: "#c084fc",
+    amber: "#fbbf24",
+    cyan: "#38bdf8",
+    green: "#4ade80",
+    rose: "#fb7185"
+  };
+
+  for (const ev of data.calendar.events.filter((e) => e.date >= "2027-01-04")) {
+    const row = document.createElement("div");
+    row.className = "timeline-item";
+    row.innerHTML =
+      '<span class="tl-dot" style="background:' + (colorMap[ev.color] || "#38bdf8") + ";color:" + (colorMap[ev.color] || "#38bdf8") + '"></span>' +
+      '<div class="tl-date">' + escapeHtml(ev.dayLabel) + "</div>" +
+      '<div><div class="tl-title">' + escapeHtml(ev.title) + '</div><div class="tl-sub">' + escapeHtml(ev.time + " · " + ev.detail) + "</div></div>";
+    wrap.appendChild(row);
+  }
+}
+
+function renderChecklistAndDonut(data) {
+  const all = data.checklist;
+  const q = state.searchQuery.trim().toLowerCase();
+
+  let doneCount = 0;
+  let urgentOpen = 0;
+  let waitingOpen = 0;
+
+  for (const item of all) {
+    const isDone = Boolean(state.checked[item.id]);
+    if (isDone) doneCount++;
+    else if (item.urgency === "Segera") urgentOpen++;
+    else waitingOpen++;
+  }
+
+  const total = all.length;
+  const openCount = total - doneCount;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+  document.getElementById("kpiOpenTasks").textContent = String(openCount);
+  const bellBadge = document.getElementById("urgentBadge");
+  bellBadge.textContent = String(urgentOpen);
+  bellBadge.style.display = urgentOpen > 0 ? "inline-flex" : "none";
+
+  // Update Donut SVG
+  const radius = 54;
+  const circ = 2 * Math.PI * radius;
+  const doneLen = total ? (doneCount / total) * circ : 0;
+  const urgentLen = total ? (urgentOpen / total) * circ : 0;
+  const waitLen = total ? (waitingOpen / total) * circ : 0;
+
+  const segDone = document.getElementById("segDone");
+  const segUrgent = document.getElementById("segUrgent");
+  const segWaiting = document.getElementById("segWaiting");
+
+  segDone.style.strokeDasharray = doneLen + " " + circ;
+  segDone.style.strokeDashoffset = "0";
+
+  segUrgent.style.strokeDasharray = urgentLen + " " + circ;
+  segUrgent.style.strokeDashoffset = String(-doneLen);
+
+  segWaiting.style.strokeDasharray = waitLen + " " + circ;
+  segWaiting.style.strokeDashoffset = String(-(doneLen + urgentLen));
+
+  document.getElementById("donutPct").textContent = pct + "%";
+  document.getElementById("donutHeadline").textContent = doneCount + " / " + total + " selesai";
+  document.getElementById("statDone").textContent = String(doneCount);
+  document.getElementById("statUrgent").textContent = String(urgentOpen);
+  document.getElementById("statWaiting").textContent = String(waitingOpen);
+
+  // Filter checklist items
+  const filtered = all.filter((item) => {
+    const isDone = Boolean(state.checked[item.id]);
+    if (state.taskFilter === "Selesai" && !isDone) return false;
+    if (state.taskFilter === "Segera" && (isDone || item.urgency !== "Segera")) return false;
+    if (state.taskFilter === "Menunggu" && (isDone || item.urgency !== "Menunggu")) return false;
+    if (q) {
+      const hay = (item.title + " " + item.detail + " " + item.group).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const wrap = document.getElementById("checklistWrap");
+  wrap.innerHTML = "";
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = '<div class="empty-state">Tiada tugasan sepadan dengan penapis ini.</div>';
+    return;
+  }
+
+  for (const item of filtered) {
+    const isDone = Boolean(state.checked[item.id]);
+    const row = document.createElement("div");
+    row.className = "check-item" + (isDone ? " is-done" : "");
+    row.setAttribute("role", "checkbox");
+    row.setAttribute("aria-checked", String(isDone));
+    row.tabIndex = 0;
+
+    let pillClass = "pill-blue";
+    let pillText = item.badge || item.group;
+    if (isDone) {
+      pillClass = "pill-done";
+      pillText = "Selesai";
+    } else if (item.urgency === "Segera") {
+      pillClass = "pill-urgent";
+      pillText = "Segera";
+    }
+
+    row.innerHTML =
+      '<span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>' +
+      '<div class="check-body"><div class="check-title">' + escapeHtml(item.title) + '</div><div class="check-detail">' + escapeHtml(item.detail) + "</div></div>" +
+      '<span class="pill ' + pillClass + '">' + escapeHtml(pillText) + "</span>";
+
+    const toggle = () => {
+      state.checked[item.id] = !state.checked[item.id];
+      saveChecked();
+      renderChecklistAndDonut(data);
+    };
+
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    wrap.appendChild(row);
+  }
+}
+
+function renderProjects(data) {
+  const q = state.searchQuery.trim().toLowerCase();
+  const list = data.projects.filter((p) => {
+    if (state.projectFilter !== "Semua" && p.category !== state.projectFilter) return false;
+    if (q) {
+      const hay = (p.title + " " + p.detail + " " + p.category + " " + p.status).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("projectCountMeta").textContent = list.length + " dipapar";
+  const wrap = document.getElementById("projectsList");
+  wrap.innerHTML = "";
+
+  if (list.length === 0) {
+    wrap.innerHTML = '<div class="empty-state">Tiada projek sepadan dengan penapis ini.</div>';
+    return;
+  }
+
+  for (const p of list) {
+    const el = document.createElement("div");
+    el.className = "project-item";
+    const barHtml = typeof p.progress === "number"
+      ? '<div class="proj-bar-row"><div class="proj-track"><div class="proj-fill" style="width:' + p.progress + '%"></div></div><span class="proj-status-tag">' + p.progress + "% · " + escapeHtml(p.status) + "</span></div>"
+      : '<div class="proj-bar-row"><span class="proj-status-tag">Status: ' + escapeHtml(p.status) + "</span></div>";
+
+    el.innerHTML =
+      '<div class="proj-top"><span class="proj-title">' + escapeHtml(p.title) + '</span><span class="proj-cat">' + escapeHtml(p.category) + "</span></div>" +
+      '<div class="proj-detail">' + escapeHtml(p.detail) + "</div>" +
+      barHtml;
+    wrap.appendChild(el);
+  }
+}
+
+function renderImportantDates(data) {
+  const wrap = document.getElementById("importantDatesList");
+  wrap.innerHTML = "";
+  for (const d of data.importantDates) {
+    const row = document.createElement("div");
+    row.className = "date-card-row";
+    row.innerHTML =
+      '<div class="date-badge tone-' + escapeHtml(d.tone || "purple") + '"><span class="date-badge-num">' + escapeHtml(d.day) + '</span><span class="date-badge-mon">' + escapeHtml(d.month) + "</span></div>" +
+      '<div><div class="date-info-title">' + escapeHtml(d.title) + '</div><div class="date-info-sub">' + escapeHtml(d.sub) + "</div></div>";
+    wrap.appendChild(row);
+  }
+}
+
+function renderFinance(data) {
+  const f = data.finance;
+  const wrap = document.getElementById("financeWrap");
+  const billsSummary = f.billsToCheck.map((b) => b.amount).join(" · ");
+
+  wrap.innerHTML =
+    '<div class="fin-pair">' +
+      '<div class="fin-box fin-emerald">' +
+        '<div class="fin-label">' + escapeHtml(f.contract.label) + "</div>" +
+        '<div class="fin-amount">' + escapeHtml(f.contract.total) + "</div>" +
+        '<div class="fin-sub">Dibayar ' + escapeHtml(f.contract.paid) + " (" + f.contract.paidPct + "%)</div>" +
+      "</div>" +
+      '<div class="fin-box fin-rose">' +
+        '<div class="fin-label">Bil Perlu Semak</div>' +
+        '<div class="fin-amount">' + escapeHtml(billsSummary) + "</div>" +
+        '<div class="fin-sub">DigitalOcean &amp; CelcomDigi</div>' +
+      "</div>" +
+    "</div>" +
+    '<div class="fin-banner">' +
+      '<div><div class="fin-label">Baki Kontrak Rantau Panjang</div><div class="fin-banner-val">' + escapeHtml(f.contract.balance) + '</div><div class="fin-sub">' + escapeHtml(f.contract.note) + "</div></div>" +
+      '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>' +
+    "</div>" +
+    '<div class="fin-list">' +
+      f.otherVerified.map((item) =>
+        '<div class="fin-row"><div class="fin-row-left"><span class="fin-row-title">' + escapeHtml(item.label) + '</span><span class="fin-row-note">' + escapeHtml(item.status) + '</span></div><span class="fin-row-amt">' + escapeHtml(item.amount) + "</span></div>"
+      ).join("") +
+      f.billsToCheck.map((b) =>
+        '<div class="fin-row"><div class="fin-row-left"><span class="fin-row-title">' + escapeHtml(b.label) + '</span><span class="fin-row-note">' + escapeHtml(b.note) + '</span></div><span class="fin-row-amt">' + escapeHtml(b.amount) + "</span></div>"
+      ).join("") +
+    "</div>";
+}
+
+function getLinkIconSvg(type, color) {
+  const icons = {
+    drive: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><path d="M8.5 3h7l5.5 9.5-3.5 6h-11L3 12.5 8.5 3z" stroke-linejoin="round"/><path d="M3 12.5h18"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    gov: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 18h20M12 3l9 7H3l9-7z" stroke-linejoin="round"/></svg>',
+    tender: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
+    car: '<svg viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="2"><path d="M5 17H3v-5l2-5h14l2 5v5h-2M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M9 17h6"/></svg>'
+  };
+  return icons[type] || icons.doc;
+}
+
+function renderQuickLinks(data) {
+  const wrap = document.getElementById("quickLinksGrid");
+  wrap.innerHTML = "";
+  for (const link of data.quickLinks) {
+    const a = document.createElement("a");
+    a.className = "quick-tile";
+    a.href = link.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.innerHTML =
+      '<span class="quick-ico" style="box-shadow:inset 0 0 0 1px ' + link.accent + '44">' + getLinkIconSvg(link.icon, link.accent) + "</span>" +
+      '<span class="quick-name">' + escapeHtml(link.name) + "</span>";
+    wrap.appendChild(a);
+  }
+}
+
+function applyTab(tabName) {
+  state.activeTab = tabName;
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+
+  const cards = Array.from(document.querySelectorAll(".bento-card"));
+  const visible = [];
+  for (const card of cards) {
+    const show = tabName === "Dashboard" || card.dataset.section === tabName;
+    card.classList.toggle("hidden-tab", !show);
+    card.classList.remove("full-span");
+    if (show) visible.push(card);
+  }
+  if (tabName !== "Dashboard" && visible.length === 1) {
+    visible[0].classList.add("full-span");
+  }
+  if (tabName !== "Dashboard") {
+    document.getElementById("bentoGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function updateSearchUi() {
+  const q = state.searchQuery.trim();
+  const clearBtn = document.getElementById("searchClear");
+  const banner = document.getElementById("searchBanner");
+  const bannerText = document.getElementById("searchBannerText");
+
+  clearBtn.hidden = !q;
+  banner.hidden = !q;
+  if (q) {
+    bannerText.textContent = 'Menapis tugasan & projek untuk: "' + q + '"';
+  }
+  if (state.data) {
+    renderChecklistAndDonut(state.data);
+    renderProjects(state.data);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function bindEvents() {
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => applyTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll(".kpi-card").forEach((btn) => {
+    btn.addEventListener("click", () => applyTab(btn.dataset.jump));
+  });
+
+  document.getElementById("menuBtn").addEventListener("click", () => applyTab("Dashboard"));
+
+  document.getElementById("urgentBellBtn").addEventListener("click", () => {
+    state.taskFilter = "Segera";
+    document.querySelectorAll("#taskFilterRow .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.taskFilter === "Segera");
+    });
+    applyTab("Tugasan");
+    if (state.data) renderChecklistAndDonut(state.data);
+  });
+
+  document.querySelectorAll("#taskFilterRow .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.taskFilter = btn.dataset.taskFilter;
+      document.querySelectorAll("#taskFilterRow .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      if (state.data) renderChecklistAndDonut(state.data);
+    });
+  });
+
+  document.querySelectorAll("#projectFilterRow .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.projectFilter = btn.dataset.projFilter;
+      document.querySelectorAll("#projectFilterRow .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      if (state.data) renderProjects(state.data);
+    });
+  });
+
+  document.getElementById("resetChecksBtn").addEventListener("click", () => {
+    state.checked = {};
+    saveChecked();
+    if (state.data) renderChecklistAndDonut(state.data);
+  });
+
+  const searchInput = document.getElementById("quickSearch");
+  searchInput.addEventListener("input", () => {
+    state.searchQuery = searchInput.value;
+    updateSearchUi();
+  });
+
+  const clearAllSearch = () => {
+    searchInput.value = "";
+    state.searchQuery = "";
+    updateSearchUi();
+  };
+
+  document.getElementById("searchClear").addEventListener("click", clearAllSearch);
+  document.getElementById("clearSearchBannerBtn").addEventListener("click", clearAllSearch);
+}
+
+async function init() {
+  bindEvents();
+  try {
+    const res = await fetch("data.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("Gagal muat data.json");
+    const data = await res.json();
+    state.data = data;
+    renderHeader(data);
+    renderCalendar(data);
+    renderTimeline(data);
+    renderChecklistAndDonut(data);
+    renderProjects(data);
+    renderImportantDates(data);
+    renderFinance(data);
+    renderQuickLinks(data);
+    applyTab("Dashboard");
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+init();
