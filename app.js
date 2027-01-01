@@ -582,6 +582,26 @@ function renderParking(data) {
   });
 }
 
+function renderRecentUpdates(data) {
+  const wrap = document.getElementById("recentUpdatesList");
+  wrap.innerHTML = "";
+  const items = (data.recentUpdates || []).slice(0, 5);
+  if (!items.length) {
+    wrap.innerHTML = '<div class="empty-state">Tiada kemas kini direkodkan.</div>';
+    return;
+  }
+  const allowed = new Set(["purple", "amber", "cyan", "green", "rose"]);
+  for (const item of items) {
+    const row = document.createElement("div");
+    const tone = allowed.has(item.tone) ? item.tone : "cyan";
+    row.className = "update-item";
+    row.innerHTML =
+      '<span class="update-date"><span class="cal-dot dot-' + tone + '"></span>' + escapeHtml(item.date) + '</span>' +
+      '<span class="update-text">' + escapeHtml(item.text) + '</span>';
+    wrap.appendChild(row);
+  }
+}
+
 function applyTab(tabName) {
   state.activeTab = tabName;
   document.body.classList.toggle("tab-dashboard", tabName === "Dashboard");
@@ -731,6 +751,7 @@ async function init() {
     renderImportantDates(data);
     renderFinance(data);
     renderQuickLinks(data);
+    renderRecentUpdates(data);
     renderParking(data);
     applyTab("Dashboard");
   } catch (err) {

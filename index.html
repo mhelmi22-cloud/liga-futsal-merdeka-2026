@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102-4" />
+  <link rel="stylesheet" href="styles.css?v=20270102-5" />
 </head>
 <body class="tab-dashboard">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -205,19 +205,18 @@
         </div>
       </article>
 
-      <!-- Card 2: Jadual & Tarikh Terdekat -->
-      <article class="bento-card" data-section="Kalendar">
+      <!-- Card: Kemas Kini Terbaru -->
+      <article class="bento-card" data-section="Dashboard" id="updatesCard">
         <div class="card-head">
           <div class="card-title-wrap">
-            <span class="card-ico ico-purple">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            <span class="card-ico ico-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             </span>
-            <h2>Jadual Terdekat</h2>
+            <h2>Kemas Kini Terbaru</h2>
           </div>
-          <span class="card-meta">Jan 2027</span>
+          <span class="card-meta">5 terbaru</span>
         </div>
-
-        <div class="timeline-list" id="timelineList"></div>
+        <div class="updates-list" id="recentUpdatesList"></div>
       </article>
 
       <!-- Card 3: Fokus Minggu Ini / Checklist -->
@@ -243,6 +242,47 @@
         </div>
 
         <div class="checklist-wrap" id="checklistWrap"></div>
+      </article>
+
+      <!-- Card 2: Jadual & Tarikh Terdekat -->
+      <article class="bento-card" data-section="Kalendar">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            </span>
+            <h2>Jadual Terdekat</h2>
+          </div>
+          <span class="card-meta">Jan 2027</span>
+        </div>
+
+        <div class="timeline-list" id="timelineList"></div>
+      </article>
+
+      <!-- Card 5: Projek & Kerja Berjalan -->
+      <article class="bento-card" data-section="Projek">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="card-ico ico-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </span>
+            <h2>Projek &amp; Kerja</h2>
+          </div>
+          <div class="card-head-actions">
+            <span class="card-meta" id="projectCountMeta">8 aktif</span>
+            <button class="see-all" type="button" data-jump="Projek">Lihat Semua ›</button>
+          </div>
+        </div>
+
+        <div class="filter-row" id="projectFilterRow">
+          <button class="chip active" data-proj-filter="Semua">Semua</button>
+          <button class="chip" data-proj-filter="Parkir">Parkir</button>
+          <button class="chip" data-proj-filter="Tender">Tender</button>
+          <button class="chip" data-proj-filter="Projek">Projek</button>
+          <button class="chip" data-proj-filter="Todoist">Todoist</button>
+        </div>
+
+        <div class="projects-list" id="projectsList"></div>
       </article>
 
       <!-- Card 4: Kemajuan Minggu Ini (Donut Chart) -->
@@ -292,30 +332,19 @@
         </div>
       </article>
 
-      <!-- Card 5: Projek & Kerja Berjalan -->
-      <article class="bento-card" data-section="Projek">
+      <!-- Card 7: Ringkasan Kewangan & Bil Sebenar -->
+      <article class="bento-card" data-section="Kewangan">
         <div class="card-head">
           <div class="card-title-wrap">
-            <span class="card-ico ico-indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            <span class="card-ico ico-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
             </span>
-            <h2>Projek &amp; Kerja</h2>
+            <h2>Ringkasan Kewangan</h2>
           </div>
-          <div class="card-head-actions">
-            <span class="card-meta" id="projectCountMeta">8 aktif</span>
-            <button class="see-all" type="button" data-jump="Projek">Lihat Semua ›</button>
-          </div>
+          <span class="card-meta">Angka disahkan</span>
         </div>
 
-        <div class="filter-row" id="projectFilterRow">
-          <button class="chip active" data-proj-filter="Semua">Semua</button>
-          <button class="chip" data-proj-filter="Parkir">Parkir</button>
-          <button class="chip" data-proj-filter="Tender">Tender</button>
-          <button class="chip" data-proj-filter="Projek">Projek</button>
-          <button class="chip" data-proj-filter="Todoist">Todoist</button>
-        </div>
-
-        <div class="projects-list" id="projectsList"></div>
+        <div class="finance-wrap" id="financeWrap"></div>
       </article>
 
       <!-- Card 6: Cuti & Tarikh Penting -->
@@ -336,23 +365,8 @@
         <div class="dates-list" id="importantDatesList"></div>
       </article>
 
-      <!-- Card 7: Ringkasan Kewangan & Bil Sebenar -->
-      <article class="bento-card" data-section="Kewangan">
-        <div class="card-head">
-          <div class="card-title-wrap">
-            <span class="card-ico ico-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
-            </span>
-            <h2>Ringkasan Kewangan</h2>
-          </div>
-          <span class="card-meta">Angka disahkan</span>
-        </div>
-
-        <div class="finance-wrap" id="financeWrap"></div>
-      </article>
-
       <!-- Card 8: Pautan Pantas -->
-      <article class="bento-card" data-section="Pautan">
+      <article class="bento-card dashboard-wide" data-section="Pautan">
         <div class="card-head">
           <div class="card-title-wrap">
             <span class="card-ico ico-amber">
@@ -404,6 +418,6 @@
     </div>
   </nav>
 
-  <script src="app.js?v=20270102-4" defer></script>
+  <script src="app.js?v=20270102-5" defer></script>
 </body>
 </html>

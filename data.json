@@ -510,5 +510,32 @@
         "detail": "8:15 pagi · kadar rata RM5 untuk peserta berdaftar"
       }
     ]
-  }
+  },
+  "recentUpdates": [
+    {
+      "date": "2 Jan",
+      "text": "Sheet Selgate Rawang: 8 invois belum bayar (RM610).",
+      "tone": "amber"
+    },
+    {
+      "date": "1 Jan",
+      "text": "Bil DigitalOcean Disember (USD 6.48) gagal dicaj.",
+      "tone": "rose"
+    },
+    {
+      "date": "31 Dis",
+      "text": "Laporan kehadiran Disember SSHR siap (menunggu hantar).",
+      "tone": "purple"
+    },
+    {
+      "date": "31 Dis",
+      "text": "Bot khas Parking Selgate Sepang diwujudkan.",
+      "tone": "green"
+    },
+    {
+      "date": "31 Dis",
+      "text": "JKR tolak permohonan dokumen tender jejantas Klang.",
+      "tone": "cyan"
+    }
+  ]
 }
