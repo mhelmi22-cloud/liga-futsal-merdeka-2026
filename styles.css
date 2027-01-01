@@ -1586,3 +1586,20 @@ body.tab-dashboard .check-title {
 }
 body.tab-dashboard #projectCountMeta { display: none !important; }
 body.tab-dashboard .card-head { align-items: flex-start; }
+
+/* Tab Parkir hospital */
+.parking-dash { display: flex; flex-direction: column; gap: 8px; }
+.parking-dash[hidden], .kpi-grid[hidden], .bento-grid[hidden] { display: none !important; }
+.parking-head h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; }
+.parking-note { margin-top: 2px; font-size: 10px; color: var(--text-muted); }
+.parking-kpis { margin-top: 2px; }
+.pk-stat { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; margin-top: 6px; font-size: 10px; color: #cbd5f5; }
+.pk-stat strong { color: #fff; font-size: 11px; text-align: right; }
+.pk-line { margin-top: 2px; font-size: 10px; line-height: 1.35; color: #aab5d0; }
+.pk-item { padding: 6px 0; border-bottom: 1px solid rgba(139,157,214,.12); }
+.pk-item:last-child { border-bottom: 0; }
+.pk-item-top { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+.pk-title { font-size: 10.5px; font-weight: 650; color: #f8fafc; }
+#parkingDash .pill { flex-shrink: 0; }
+.parking-grid .bento-card[hidden] { display: none !important; }
+body.tab-parkir .app-footer { display: none; }

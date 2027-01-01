@@ -407,5 +407,108 @@
       "icon": "car",
       "accent": "#10b981"
     }
-  ]
+  ],
+  "hospitalParking": {
+    "checkedAt": "2 Januari 2027",
+    "sourceNote": "Sheet Daftar Invois Vendor Parking Selgate dibaca 2 Januari 2027. Rekod bot Parking Selgate Rawang, Parking Selgate Sepang dan Lesen Parking Selgate Rawang.",
+    "kpis": {
+      "sites": 3,
+      "sitesLabel": "Tapak Aktif / Projek",
+      "unpaidCount": 8,
+      "unpaidAmount": "RM610",
+      "unpaidLabel": "Belum Bayar",
+      "staffRequests": 0,
+      "nextEvent": "9 Jan",
+      "nextEventLabel": "SSHR Antenatal"
+    },
+    "payments": {
+      "site": "Selgate Rawang",
+      "checked": "Sheet invois dibaca 2 Januari 2027",
+      "december": {
+        "unpaidCount": 7,
+        "unpaidAmount": "RM530",
+        "paidCount": 12,
+        "paidAmount": "RM870",
+        "activeAmount": "RM1,400",
+        "due": "31 Disember 2026",
+        "vendorUnpaidCount": 2,
+        "vendorUnpaidAmount": "RM160",
+        "outsourceUnpaidCount": 5,
+        "outsourceUnpaidAmount": "RM370"
+      },
+      "november": {
+        "unpaidCount": 1,
+        "unpaidAmount": "RM80",
+        "note": "1 invois outsource November masih belum dibayar. Jangan kejar kecuali Tuan minta."
+      },
+      "hospitalClaim": {
+        "november": "Invois claim parkir staf hospital November FSR-HOSP-202611-001 telah disediakan.",
+        "december": "Claim Disember 2026 belum disediakan dalam rekod. Ia dijadualkan awal Januari 2027.",
+        "pendingPasses": "9 pas staf Oktober belum dicaj dalam claim Oktober atau November, menunggu keputusan Tuan."
+      }
+    },
+    "requests": [
+      {
+        "site": "Selgate Rawang",
+        "title": "Tiada permintaan tertunggak direkodkan",
+        "detail": "Semakan group staf 23 Disember 2026: tiada permohonan cuti, tukar syif, insiden besar atau soalan tertunggak.",
+        "status": "Selesai"
+      },
+      {
+        "site": "Selgate Rawang",
+        "title": "Laporan kehadiran Disember belum dihantar ke group",
+        "detail": "Laporan kehadiran 1–31 Disember 2026 untuk semua staf dah disediakan pada 31 Disember, tetapi belum dihantar ke group.",
+        "status": "Menunggu"
+      },
+      {
+        "site": "Selgate Sepang",
+        "title": "Tiada permintaan tertunggak direkodkan",
+        "detail": "Bot Parking Selgate Sepang belum menerima permintaan staf atau isu operasi.",
+        "status": "Selesai"
+      }
+    ],
+    "sites": [
+      {
+        "site": "Selgate Rawang",
+        "title": "Selgate Rawang",
+        "status": "Operasi aktif",
+        "detail": "Operasi parkir hospital sedang berjalan. Lesen MPS: permohonan masih berjalan. Setakat 15 Disember 2026, pilihan parkir dalam iLesen belum ada. Surat wakil rasmi dihantar 22 Disember 2026."
+      },
+      {
+        "site": "Selgate Sepang",
+        "title": "Selgate Sepang",
+        "status": "Hendak bermula",
+        "detail": "LOA 5 tahun dengan Sepang Medicity, sewa tetap RM21,000 sebulan, ditandatangani 20 November 2026. Bot khas diwujudkan 31 Disember 2026. Tiada kemas kini pelancaran selepas itu."
+      },
+      {
+        "site": "Pasir Gudang",
+        "title": "Hospital Pasir Gudang",
+        "status": "Taklimat 19 Jan",
+        "detail": "Taklimat dan lawatan tapak pengurusan tempat letak kereta, Selasa 19 Januari 2027, 9:00 pagi hingga 1:00 tengah hari."
+      }
+    ],
+    "events": [
+      {
+        "site": "Selgate Rawang",
+        "day": "9",
+        "month": "Jan",
+        "title": "SSHR Antenatal Class",
+        "detail": "8:30 pagi · kadar rata RM5 untuk peserta berdaftar"
+      },
+      {
+        "site": "Pasir Gudang",
+        "day": "19",
+        "month": "Jan",
+        "title": "Taklimat Hospital Pasir Gudang",
+        "detail": "9:00 pagi · lawatan tapak pengurusan parkir"
+      },
+      {
+        "site": "Selgate Rawang",
+        "day": "30",
+        "month": "Jan",
+        "title": "SSHR CME",
+        "detail": "8:15 pagi · kadar rata RM5 untuk peserta berdaftar"
+      }
+    ]
+  }
 }

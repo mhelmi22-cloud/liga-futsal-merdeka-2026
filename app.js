@@ -5,6 +5,7 @@ const state = {
   activeTab: "Dashboard",
   taskFilter: "Semua",
   projectFilter: "Semua",
+  siteFilter: "Semua",
   searchQuery: "",
   selectedDate: null,
   checked: loadChecked()
@@ -499,18 +500,107 @@ function renderQuickLinks(data) {
   }
 }
 
+
+function siteMatches(site, filter) {
+  if (filter === "Semua") return true;
+  return String(site || "").split(/\s{2,}|,/).includes(filter) || String(site || "").includes(filter);
+}
+
+function renderParking(data) {
+  const hp = data.hospitalParking;
+  if (!hp) return;
+  const filter = state.siteFilter || "Semua";
+  document.getElementById("parkingChecked").textContent = "Disemak " + hp.checkedAt;
+
+  const sites = hp.sites.filter((s) => siteMatches(s.site, filter));
+  document.getElementById("pkSites").textContent = String(sites.length);
+  document.getElementById("pkSitesLabel").textContent = filter === "Semua" ? "Tapak Aktif / Projek" : filter;
+
+  const unpaidApplies = filter === "Semua" || filter === "Selgate Rawang";
+  const unpaidCount = hp.payments.december.unpaidCount + hp.payments.november.unpaidCount;
+  document.getElementById("pkUnpaid").textContent = unpaidApplies ? String(unpaidCount) : "—";
+  document.getElementById("pkUnpaidLabel").textContent = unpaidApplies
+    ? "Belum Bayar · RM" + (530 + 80)
+    : "Tiada rekod bayaran";
+
+  const reqs = hp.requests.filter((r) => siteMatches(r.site, filter));
+  const openReq = reqs.filter((r) => r.title !== "Tiada permintaan tertunggak direkodkan" && r.status !== "Selesai").length;
+  document.getElementById("pkRequests").textContent = String(reqs.filter((r) => r.title.startsWith("Tiada permintaan")).length ? 0 : openReq);
+
+  const events = hp.events.filter((e) => siteMatches(e.site, filter));
+  if (events.length) {
+    document.getElementById("pkNext").textContent = events[0].day + " " + events[0].month;
+    document.getElementById("pkNextLabel").textContent = events[0].title;
+  } else {
+    document.getElementById("pkNext").textContent = "—";
+    document.getElementById("pkNextLabel").textContent = "Tiada acara";
+  }
+
+  const pay = document.getElementById("pkPayments");
+  if (!unpaidApplies) {
+    pay.innerHTML = '<div class="empty-state">Tiada rekod bayaran parkir untuk tapak ini.</div>';
+  } else {
+    const d = hp.payments.december;
+    const n = hp.payments.november;
+    pay.innerHTML =
+      '<div class="pk-stat"><span>Disember belum bayar</span><strong>' + d.unpaidCount + ' orang · ' + d.unpaidAmount + '</strong></div>' +
+      '<div class="pk-line">Vendor ' + d.vendorUnpaidCount + ' · ' + d.vendorUnpaidAmount + ' · Outsource ' + d.outsourceUnpaidCount + ' · ' + d.outsourceUnpaidAmount + '</div>' +
+      '<div class="pk-line">Dah bayar ' + d.paidCount + ' orang · ' + d.paidAmount + ' daripada ' + d.activeAmount + '. Akhir ' + d.due + '.</div>' +
+      '<div class="pk-stat"><span>November belum bayar</span><strong>' + n.unpaidCount + ' · ' + n.unpaidAmount + '</strong></div>' +
+      '<div class="pk-line">' + escapeHtml(n.note) + '</div>' +
+      '<div class="pk-stat"><span>Claim hospital</span><strong>Disember belum disediakan</strong></div>' +
+      '<div class="pk-line">' + escapeHtml(hp.payments.hospitalClaim.november) + '</div>' +
+      '<div class="pk-line">' + escapeHtml(hp.payments.hospitalClaim.december) + '</div>' +
+      '<div class="pk-line">' + escapeHtml(hp.payments.hospitalClaim.pendingPasses) + '</div>' +
+      '<div class="pk-line">' + escapeHtml(hp.payments.checked) + '</div>';
+  }
+
+  const reqWrap = document.getElementById("pkRequestsList");
+  reqWrap.innerHTML = "";
+  if (!reqs.length) reqWrap.innerHTML = '<div class="empty-state">Tiada permintaan tertunggak direkodkan.</div>';
+  for (const r of reqs) {
+    const pill = r.status === "Selesai" ? "pill-done" : r.status === "Perlu Tindakan" ? "pill-urgent" : "pill-blue";
+    reqWrap.innerHTML += '<div class="pk-item"><div class="pk-item-top"><span class="pk-title">' + escapeHtml(r.title) + '</span><span class="pill ' + pill + '">' + escapeHtml(r.status) + '</span></div><div class="pk-line">' + escapeHtml(r.site + " · " + r.detail) + '</div></div>';
+  }
+
+  const siteWrap = document.getElementById("pkSitesList");
+  siteWrap.innerHTML = "";
+  for (const s of sites) {
+    siteWrap.innerHTML += '<div class="pk-item"><div class="pk-item-top"><span class="pk-title">' + escapeHtml(s.title) + '</span><span class="pill pill-blue">' + escapeHtml(s.status) + '</span></div><div class="pk-line">' + escapeHtml(s.detail) + '</div></div>';
+  }
+
+  const evWrap = document.getElementById("pkEvents");
+  evWrap.innerHTML = "";
+  if (!events.length) evWrap.innerHTML = '<div class="empty-state">Tiada acara parkir untuk tapak ini.</div>';
+  for (const e of events) {
+    evWrap.innerHTML += '<div class="date-card-row"><div class="date-badge tone-purple"><span class="date-badge-num">' + escapeHtml(e.day) + '</span><span class="date-badge-mon">' + escapeHtml(e.month) + '</span></div><div><div class="date-info-title">' + escapeHtml(e.title) + '</div><div class="date-info-sub">' + escapeHtml(e.detail) + '</div></div></div>';
+  }
+
+  document.querySelectorAll("#parkingDash .bento-card").forEach((card) => {
+    const ok = filter === "Semua" || siteMatches(card.dataset.site, filter);
+    card.hidden = !ok;
+  });
+}
+
 function applyTab(tabName) {
   state.activeTab = tabName;
   document.body.classList.toggle("tab-dashboard", tabName === "Dashboard");
-  document.body.classList.toggle("tab-detail", tabName !== "Dashboard");
+  document.body.classList.toggle("tab-detail", tabName !== "Dashboard" && tabName !== "Parkir");
+  document.body.classList.toggle("tab-parkir", tabName === "Parkir");
+  const parkingDash = document.getElementById("parkingDash");
+  if (parkingDash) parkingDash.hidden = tabName !== "Parkir";
+  const kpiGrid = document.querySelector(".kpi-grid:not(.parking-kpis)");
+  if (kpiGrid) kpiGrid.hidden = tabName === "Parkir";
+  const bento = document.getElementById("bentoGrid");
+  if (bento) bento.hidden = tabName === "Parkir";
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
 
-  const cards = Array.from(document.querySelectorAll(".bento-card"));
+  const cards = Array.from(document.querySelectorAll("#bentoGrid .bento-card"));
   const visible = [];
   for (const card of cards) {
-    const show = tabName === "Dashboard" || card.dataset.section === tabName;
+    const show = tabName !== "Parkir" && (tabName === "Dashboard" || card.dataset.section === tabName);
     card.classList.toggle("hidden-tab", !show);
     card.classList.remove("full-span");
     if (show) visible.push(card);
@@ -566,7 +656,7 @@ function bindEvents() {
     btn.addEventListener("click", () => applyTab(btn.dataset.jump));
   });
 
-  document.getElementById("menuBtn").addEventListener("click", () => applyTab("Dashboard"));
+  document.getElementById("menuBtn").addEventListener("click", () => applyTab("Pautan"));
 
   document.getElementById("urgentBellBtn").addEventListener("click", () => {
     state.taskFilter = "Segera";
@@ -592,6 +682,15 @@ function bindEvents() {
       document.querySelectorAll("#projectFilterRow .chip").forEach((c) => c.classList.remove("active"));
       btn.classList.add("active");
       if (state.data) renderProjects(state.data);
+    });
+  });
+
+  document.querySelectorAll("#siteFilterRow .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.siteFilter = btn.dataset.site;
+      document.querySelectorAll("#siteFilterRow .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      if (state.data) renderParking(state.data);
     });
   });
 
@@ -632,6 +731,7 @@ async function init() {
     renderImportantDates(data);
     renderFinance(data);
     renderQuickLinks(data);
+    renderParking(data);
     applyTab("Dashboard");
   } catch (err) {
     console.error(err);
