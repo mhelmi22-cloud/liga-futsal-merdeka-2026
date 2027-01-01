@@ -258,7 +258,9 @@ function renderTimeline(data) {
     rose: "#fb7185"
   };
 
-  for (const ev of data.calendar.events.filter((e) => e.date >= "2027-01-04")) {
+  let events = data.calendar.events.filter((e) => e.date >= "2027-01-04");
+  if (state.activeTab === "Dashboard") events = events.slice(0, 4);
+  for (const ev of events) {
     const row = document.createElement("div");
     row.className = "timeline-item";
     row.innerHTML =
@@ -320,7 +322,7 @@ function renderChecklistAndDonut(data) {
   document.getElementById("statWaiting").textContent = String(waitingOpen);
 
   // Filter checklist items
-  const filtered = all.filter((item) => {
+  let filtered = all.filter((item) => {
     const isDone = Boolean(state.checked[item.id]);
     if (state.taskFilter === "Selesai" && !isDone) return false;
     if (state.taskFilter === "Segera" && (isDone || item.urgency !== "Segera")) return false;
@@ -331,6 +333,8 @@ function renderChecklistAndDonut(data) {
     }
     return true;
   });
+
+  if (state.activeTab === "Dashboard" && !q) filtered = filtered.slice(0, 4);
 
   const wrap = document.getElementById("checklistWrap");
   wrap.innerHTML = "";
@@ -382,7 +386,7 @@ function renderChecklistAndDonut(data) {
 
 function renderProjects(data) {
   const q = state.searchQuery.trim().toLowerCase();
-  const list = data.projects.filter((p) => {
+  let list = data.projects.filter((p) => {
     if (state.projectFilter !== "Semua" && p.category !== state.projectFilter) return false;
     if (q) {
       const hay = (p.title + " " + p.detail + " " + p.category + " " + p.status).toLowerCase();
@@ -391,7 +395,9 @@ function renderProjects(data) {
     return true;
   });
 
-  document.getElementById("projectCountMeta").textContent = list.length + " dipapar";
+  const projectTotal = list.length;
+  if (state.activeTab === "Dashboard" && !q && state.projectFilter === "Semua") list = list.slice(0, 4);
+  document.getElementById("projectCountMeta").textContent = projectTotal + " aktif";
   const wrap = document.getElementById("projectsList");
   wrap.innerHTML = "";
 
@@ -418,7 +424,11 @@ function renderProjects(data) {
 function renderImportantDates(data) {
   const wrap = document.getElementById("importantDatesList");
   wrap.innerHTML = "";
-  for (const d of data.importantDates) {
+  const wanted = new Set(["4", "6", "22", "26"]);
+  const dates = state.activeTab === "Dashboard"
+    ? data.importantDates.filter((d) => wanted.has(String(d.day)))
+    : data.importantDates;
+  for (const d of dates) {
     const row = document.createElement("div");
     row.className = "date-card-row";
     row.innerHTML =
@@ -491,6 +501,8 @@ function renderQuickLinks(data) {
 
 function applyTab(tabName) {
   state.activeTab = tabName;
+  document.body.classList.toggle("tab-dashboard", tabName === "Dashboard");
+  document.body.classList.toggle("tab-detail", tabName !== "Dashboard");
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
@@ -503,13 +515,19 @@ function applyTab(tabName) {
     card.classList.remove("full-span");
     if (show) visible.push(card);
   }
-  if (tabName !== "Dashboard" && visible.length === 1) {
-    visible[0].classList.add("full-span");
+  if (tabName !== "Dashboard") {
+    for (const card of visible) card.classList.add("full-span");
   }
   if (tabName !== "Dashboard") {
     document.getElementById("bentoGrid").scrollIntoView({ behavior: "smooth", block: "start" });
   } else {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (state.data) {
+    renderTimeline(state.data);
+    renderChecklistAndDonut(state.data);
+    renderProjects(state.data);
+    renderImportantDates(state.data);
   }
 }
 
@@ -544,7 +562,7 @@ function bindEvents() {
     btn.addEventListener("click", () => applyTab(btn.dataset.tab));
   });
 
-  document.querySelectorAll(".kpi-card").forEach((btn) => {
+  document.querySelectorAll("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", () => applyTab(btn.dataset.jump));
   });
 

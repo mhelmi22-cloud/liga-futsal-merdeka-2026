@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102-2" />
+  <link rel="stylesheet" href="styles.css?v=20270102-3" />
 </head>
-<body>
+<body class="tab-dashboard">
   <div class="ambient-bg" aria-hidden="true"></div>
 
   <div class="app-shell">
@@ -158,7 +158,7 @@
             <span class="card-ico ico-purple">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
             </span>
-            <h2>Jadual &amp; Tarikh Terdekat</h2>
+            <h2>Jadual Terdekat</h2>
           </div>
           <span class="card-meta">Jan 2027</span>
         </div>
@@ -175,7 +175,10 @@
             </span>
             <h2>Fokus Minggu Ini</h2>
           </div>
-          <button class="ghost-btn" id="resetChecksBtn" title="Set semula tanda tempatan">Set semula</button>
+          <div class="card-head-actions">
+            <button class="ghost-btn" id="resetChecksBtn" title="Set semula tanda tempatan">Set semula</button>
+            <button class="see-all" type="button" data-jump="Tugasan">Lihat Semua ›</button>
+          </div>
         </div>
 
         <div class="filter-row" id="taskFilterRow">
@@ -242,9 +245,12 @@
             <span class="card-ico ico-indigo">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
             </span>
-            <h2>Projek &amp; Kerja Berjalan</h2>
+            <h2>Projek &amp; Kerja</h2>
           </div>
-          <span class="card-meta" id="projectCountMeta">8 aktif</span>
+          <div class="card-head-actions">
+            <span class="card-meta" id="projectCountMeta">8 aktif</span>
+            <button class="see-all" type="button" data-jump="Projek">Lihat Semua ›</button>
+          </div>
         </div>
 
         <div class="filter-row" id="projectFilterRow">
@@ -265,9 +271,12 @@
             <span class="card-ico ico-violet">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></svg>
             </span>
-            <h2>Cuti &amp; Tarikh Penting</h2>
+            <h2>Cuti &amp; Tarikh</h2>
           </div>
-          <span class="card-meta">Januari 2027</span>
+          <div class="card-head-actions">
+            <span class="card-meta">Januari 2027</span>
+            <button class="see-all" type="button" data-jump="Kalendar">Lihat Semua ›</button>
+          </div>
         </div>
 
         <div class="dates-list" id="importantDatesList"></div>
@@ -280,7 +289,7 @@
             <span class="card-ico ico-emerald">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
             </span>
-            <h2>Ringkasan Kewangan &amp; Bil</h2>
+            <h2>Ringkasan Kewangan</h2>
           </div>
           <span class="card-meta">Angka disahkan</span>
         </div>
@@ -340,6 +349,6 @@
     </div>
   </nav>
 
-  <script src="app.js?v=20270102-2" defer></script>
+  <script src="app.js?v=20270102-3" defer></script>
 </body>
 </html>
