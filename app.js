@@ -170,7 +170,6 @@ function renderHeader(data) {
   document.getElementById("brandSubtitle").textContent = data.meta.subtitle;
   document.getElementById("ownerAvatar").textContent = data.meta.initials;
   document.getElementById("dateLine").textContent = myt.formattedDate;
-  document.getElementById("sloganText").textContent = data.meta.slogan;
   document.getElementById("footerUpdated").textContent = "Kemas kini data: " + data.meta.lastUpdated;
 
   document.getElementById("kpiProjects").textContent = String(data.projects.length);
@@ -602,6 +601,63 @@ function renderRecentUpdates(data) {
   }
 }
 
+
+function renderSiteUpdated(data) {
+  const text = data.channelUpdates?.siteLastUpdated || "";
+  const el = document.getElementById("siteUpdatedText");
+  if (el && text) el.textContent = "Kemas kini: " + text;
+  const sources = data.channelUpdates?.sources || {};
+  const map = {
+    srcWaBizTime: sources.waBusiness,
+    srcWaPersonalTime: sources.waPersonal,
+    srcMailPersonalTime: sources.emailPersonal,
+    srcMailFasurefaTime: sources.emailFasurefa
+  };
+  for (const [id, src] of Object.entries(map)) {
+    const node = document.getElementById(id);
+    if (node && src) node.textContent = src.lastUpdate || "";
+  }
+}
+
+function closeUpdateSheet() {
+  const sheet = document.getElementById("updateSheet");
+  sheet.hidden = true;
+  document.body.classList.remove("sheet-open");
+}
+
+function openUpdateSheet(key) {
+  const src = state.data?.channelUpdates?.sources?.[key];
+  if (!src) return;
+  const items = (src.items || []).slice(0, 15);
+  document.getElementById("sheetTitle").textContent = src.title;
+  const count = items.length ? items.length + " kemas kini" : "Tiada kemas kini";
+  document.getElementById("sheetMeta").textContent = (src.checked || "") + " · " + count;
+  const list = document.getElementById("sheetList");
+  list.innerHTML = "";
+  if (src.note) {
+    const note = document.createElement("p");
+    note.className = "sheet-note";
+    note.textContent = src.note;
+    list.appendChild(note);
+  }
+  if (!items.length && !src.note) {
+    list.innerHTML = '<div class="empty-state">Tiada kemas kini direkodkan.</div>';
+  }
+  for (const item of items) {
+    const row = document.createElement("article");
+    row.className = "sheet-item";
+    row.innerHTML =
+      '<div class="sheet-item-top"><span class="sheet-time">' + escapeHtml(item.time) + '</span><span class="sheet-from">' + escapeHtml(item.from) + '</span></div>' +
+      '<div class="sheet-item-title">' + escapeHtml(item.title) + '</div>' +
+      '<div class="sheet-item-detail">' + escapeHtml(item.detail) + '</div>';
+    list.appendChild(row);
+  }
+  const sheet = document.getElementById("updateSheet");
+  sheet.hidden = false;
+  document.body.classList.add("sheet-open");
+  document.getElementById("sheetClose").focus();
+}
+
 function applyTab(tabName) {
   state.activeTab = tabName;
   document.body.classList.toggle("tab-dashboard", tabName === "Dashboard");
@@ -609,8 +665,10 @@ function applyTab(tabName) {
   document.body.classList.toggle("tab-parkir", tabName === "Parkir");
   const parkingDash = document.getElementById("parkingDash");
   if (parkingDash) parkingDash.hidden = tabName !== "Parkir";
-  const kpiGrid = document.querySelector(".kpi-grid:not(.parking-kpis)");
+  const kpiGrid = document.querySelector(".kpi-grid:not(.parking-kpis):not(.source-grid)");
   if (kpiGrid) kpiGrid.hidden = tabName === "Parkir";
+  const sourceGrid = document.getElementById("sourceGrid");
+  if (sourceGrid) sourceGrid.hidden = tabName !== "Dashboard";
   const bento = document.getElementById("bentoGrid");
   if (bento) bento.hidden = tabName === "Parkir";
   document.querySelectorAll(".nav-item").forEach((btn) => {
@@ -674,6 +732,17 @@ function bindEvents() {
 
   document.querySelectorAll("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", () => applyTab(btn.dataset.jump));
+  });
+
+  document.querySelectorAll("[data-source]").forEach((btn) => {
+    btn.addEventListener("click", () => openUpdateSheet(btn.dataset.source));
+  });
+  document.getElementById("sheetClose").addEventListener("click", closeUpdateSheet);
+  document.getElementById("updateSheet").addEventListener("click", (e) => {
+    if (e.target.id === "updateSheet") closeUpdateSheet();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeUpdateSheet();
   });
 
   document.getElementById("menuBtn").addEventListener("click", () => applyTab("Pautan"));
@@ -752,6 +821,7 @@ async function init() {
     renderFinance(data);
     renderQuickLinks(data);
     renderRecentUpdates(data);
+    renderSiteUpdated(data);
     renderParking(data);
     applyTab("Dashboard");
   } catch (err) {

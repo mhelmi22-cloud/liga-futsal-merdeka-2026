@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102-5" />
+  <link rel="stylesheet" href="styles.css?v=20270102-6" />
 </head>
 <body class="tab-dashboard">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -52,7 +52,7 @@
         <div class="hero-content">
           <div class="hero-text">
                         <p class="date-line" id="dateLine">Sabtu, 2 Januari 2027 (MYT)</p>
-            <p class="slogan"><span class="quote-mark">“</span><span id="sloganText">Fokus, Siap, Gerak.</span><span class="quote-mark">”</span></p>
+            <p class="site-updated" id="siteUpdated"><span class="update-live-dot" aria-hidden="true"></span><span id="siteUpdatedText">Kemas kini: 2 Jan 2027, 2:45 pg MYT</span></p>
           </div>
 
           <div class="weather-pill" id="weatherPill" title="Ramalan cuaca Kelab Rekreasi Tentera Udara (KRTU), Subang, 5:00 ptg – 7:00 ptg">
@@ -125,6 +125,26 @@
         <span class="kpi-arrow">›</span>
       </button>
     </section>
+
+    <section class="kpi-grid source-grid" id="sourceGrid" aria-label="Kemas kini sumber">
+      <button class="kpi-card source-card src-wa-biz" type="button" data-source="waBusiness">
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a8.5 8.5 0 0 0-7.3 12.8L4 21l5.3-1.4A8.5 8.5 0 1 0 12 3Zm0 1.6a6.9 6.9 0 0 1 5.8 10.6l-.3.4.7 2.5-2.6-.7-.4.2A6.9 6.9 0 1 1 12 4.6Zm-2.3 3.3c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5.2-.4c.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4Z"/></svg></div>
+        <div class="kpi-body"><div class="kpi-val source-label">WA Business</div><div class="kpi-label" id="srcWaBizTime">31 Dis</div></div>
+      </button>
+      <button class="kpi-card source-card src-wa-personal" type="button" data-source="waPersonal">
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a8.5 8.5 0 0 0-7.3 12.8L4 21l5.3-1.4A8.5 8.5 0 1 0 12 3Zm0 1.6a6.9 6.9 0 0 1 5.8 10.6l-.3.4.7 2.5-2.6-.7-.4.2A6.9 6.9 0 1 1 12 4.6Zm-2.3 3.3c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5.2-.4c.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4Z"/></svg></div>
+        <div class="kpi-body"><div class="kpi-val source-label">WA Personal</div><div class="kpi-label" id="srcWaPersonalTime">Belum sambung</div></div>
+      </button>
+      <button class="kpi-card source-card src-mail-personal" type="button" data-source="emailPersonal">
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <div class="kpi-body"><div class="kpi-val source-label">Emel mhelmi22</div><div class="kpi-label" id="srcMailPersonalTime">2 Jan · 12:04 pg</div></div>
+      </button>
+      <button class="kpi-card source-card src-mail-fasurefa" type="button" data-source="emailFasurefa">
+        <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <div class="kpi-body"><div class="kpi-val source-label">Emel Fasurefa</div><div class="kpi-label" id="srcMailFasurefaTime">31 Dis · 6:07 ptg</div></div>
+      </button>
+    </section>
+
 
 
     <section class="parking-dash" id="parkingDash" hidden>
@@ -418,6 +438,20 @@
     </div>
   </nav>
 
-  <script src="app.js?v=20270102-5" defer></script>
+  <script src="app.js?v=20270102-6" defer></script>
+
+  <div class="sheet-backdrop" id="updateSheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="sheetTitle">Kemas kini</h2>
+          <p class="sheet-meta" id="sheetMeta"></p>
+        </div>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="sheet-list" id="sheetList"></div>
+    </div>
+  </div>
+
 </body>
 </html>

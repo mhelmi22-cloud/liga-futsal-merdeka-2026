@@ -537,5 +537,227 @@
       "text": "JKR tolak permohonan dokumen tender jejantas Klang.",
       "tone": "cyan"
     }
-  ]
+  ],
+  "channelUpdates": {
+    "siteLastUpdated": "2 Jan 2027, 2:45 pg MYT",
+    "sources": {
+      "waBusiness": {
+        "title": "WA Business",
+        "lastUpdate": "31 Dis",
+        "checked": "Rekod Parking Selgate Rawang",
+        "note": "Senarai ini daripada rekod semakan yang disahkan. Ia akan terisi automatik bila rutin WhatsApp Web desk berjalan.",
+        "items": [
+          {
+            "time": "31 Dis · 2:15 ptg",
+            "from": "Parking Selgate Rawang",
+            "title": "Laporan kehadiran Disember siap",
+            "detail": "Laporan kehadiran 1–31 Disember untuk semua staf dah disediakan, belum dihantar ke group."
+          },
+          {
+            "time": "31 Dis · 2:15 ptg",
+            "from": "Parking Selgate Rawang",
+            "title": "Gaji kasar Sayful Disember dimuktamadkan",
+            "detail": "9 Dis dikira waktu biasa, cuti umum 11 Dis ditambah satu hari gaji."
+          },
+          {
+            "time": "29 Dis · 4:24 ptg",
+            "from": "WhatsApp Business",
+            "title": "7 bayaran Disember disahkan",
+            "detail": "Tujuh slip bayaran Disember disahkan dan resit dihantar. Baki belum bayar ketika itu 7 orang, RM530."
+          },
+          {
+            "time": "23 Dis",
+            "from": "Group staf SSH Rawang",
+            "title": "Tiada permintaan staf tertunggak",
+            "detail": "Semakan group: tiada permohonan cuti, tukar syif, insiden besar atau soalan tertunggak."
+          },
+          {
+            "time": "2 Jan",
+            "from": "Sheet Selgate Rawang",
+            "title": "8 invois belum bayar, RM610",
+            "detail": "7 invois Disember RM530 dan 1 invois November RM80 masih belum dibayar."
+          }
+        ]
+      },
+      "waPersonal": {
+        "title": "WA Personal",
+        "lastUpdate": "Belum sambung",
+        "checked": "WhatsApp personal",
+        "note": "Belum sambung. Senarai akan memaparkan 10–15 kemas kini terbaru perbualan Dato' Fairus sebaik sahaja WhatsApp personal disambungkan.",
+        "items": []
+      },
+      "emailPersonal": {
+        "title": "Emel mhelmi22",
+        "lastUpdate": "2 Jan · 12:04 pg",
+        "checked": "Peti masuk mhelmi22",
+        "note": "",
+        "items": [
+          {
+            "time": "2 Jan · 12:04 pg",
+            "from": "Hong Leong Bank",
+            "title": "Notis akaun dorman",
+            "detail": "Bank memaklumkan akaun semasa dianggap dorman."
+          },
+          {
+            "time": "1 Jan · 8:21 mlm",
+            "from": "KRTU",
+            "title": "E-Statement KRTU",
+            "detail": "Penyata elektronik Kelab Rekreasi Tentera Udara diterima."
+          },
+          {
+            "time": "1 Jan · 4:46 ptg",
+            "from": "Lazada Malaysia",
+            "title": "Pesanan disahkan",
+            "detail": "Pesanan Lazada telah disahkan."
+          },
+          {
+            "time": "1 Jan · 3:29 ptg",
+            "from": "Hospital Pasir Gudang",
+            "title": "Taklimat lawatan tapak parkir",
+            "detail": "Jemputan taklimat lawatan tapak pengurusan tempat letak kereta Hospital Pasir Gudang."
+          },
+          {
+            "time": "1 Jan · 2:52 ptg",
+            "from": "Google Play",
+            "title": "Harga pengenalan Grok tamat 8 Jan",
+            "detail": "Peringatan harga pengenalan langganan akan tamat pada 8 Januari 2027."
+          },
+          {
+            "time": "1 Jan · 1:40 ptg",
+            "from": "Google Play",
+            "title": "Bayaran sandaran digunakan untuk WhatsApp",
+            "detail": "Langganan WhatsApp diperbaharui menggunakan kaedah bayaran sandaran."
+          },
+          {
+            "time": "1 Jan · 11:46 pg",
+            "from": "DigitalOcean",
+            "title": "Bil Disember tersedia, bayaran gagal",
+            "detail": "Bil Disember USD 6.48 gagal dicaj. Perlu semak kaedah bayaran."
+          },
+          {
+            "time": "1 Jan · 2:00 pg",
+            "from": "Exabytes",
+            "title": "Penyelenggaraan portal bil 7 Jan",
+            "detail": "Penyelenggaraan berjadual portal bil Exabytes pada 7 Januari 2027."
+          },
+          {
+            "time": "31 Dis · 8:26 mlm",
+            "from": "Settlement",
+            "title": "Laporan settlement harian Selgate Rawang",
+            "detail": "Memo bayaran dan laporan settlement harian 31 Disember untuk Selgate Hospital Rawang."
+          },
+          {
+            "time": "31 Dis · 7:42 mlm",
+            "from": "Lalamove",
+            "title": "Resit penghantaran",
+            "detail": "Resit penghantaran Lalamove diterima."
+          },
+          {
+            "time": "31 Dis · 6:07 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Notis bayaran dihantar bagi pihak Levis Pay."
+          },
+          {
+            "time": "31 Dis · 3:34 ptg",
+            "from": "Universal Trustee",
+            "title": "Notis bayaran sedang diproses",
+            "detail": "Bayaran kepada peniaga sedang diproses."
+          },
+          {
+            "time": "31 Dis · 11:04 pg",
+            "from": "Buyee",
+            "title": "Maklumat bayaran didaftarkan",
+            "detail": "Buyee memaklumkan maklumat bayaran telah didaftarkan."
+          }
+        ]
+      },
+      "emailFasurefa": {
+        "title": "Emel Fasurefa",
+        "lastUpdate": "31 Dis · 6:07 ptg",
+        "checked": "Peti masuk Fasurefa",
+        "note": "",
+        "items": [
+          {
+            "time": "31 Dis · 6:07 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Tiga notis bayaran UOB bagi pihak Levis Pay diterima petang 31 Disember."
+          },
+          {
+            "time": "31 Dis · 2:48 ptg",
+            "from": "JKR",
+            "title": "Permohonan dokumen tender jejantas ditolak",
+            "detail": "JKR tidak mempertimbangkan permohonan dokumen tender jejantas Klang."
+          },
+          {
+            "time": "31 Dis · 11:34 pg",
+            "from": "Sistem JET",
+            "title": "Balasan permohonan dokumen tender",
+            "detail": "Sistem JKR e-tendering membalas permohonan bantuan muat turun dokumen tender."
+          },
+          {
+            "time": "31 Dis · 11:15 pg",
+            "from": "Google",
+            "title": "Amaran keselamatan akaun",
+            "detail": "Akses akaun Google Fasurefa kepada Grok dibenarkan."
+          },
+          {
+            "time": "30 Dis · 6:06 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Notis bayaran UOB bagi pihak Levis Pay diterima pada 30 Disember."
+          },
+          {
+            "time": "29 Dis · 6:31 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Notis bayaran UOB bagi pihak Levis Pay diterima pada 29 Disember."
+          },
+          {
+            "time": "28 Dis · 7:01 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Tiga notis bayaran UOB bagi pihak Levis Pay diterima pada 28 Disember."
+          },
+          {
+            "time": "27 Dis · 3:50 pg",
+            "from": "ePerolehan",
+            "title": "Peringatan tamat pendaftaran MOF",
+            "detail": "Peringatan tarikh tamat pendaftaran Kementerian Kewangan bagi Fasurefa Enterprise."
+          },
+          {
+            "time": "24 Dis · 7:02 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Notis bayaran UOB bagi pihak Levis Pay diterima pada 24 Disember."
+          },
+          {
+            "time": "23 Dis · 6:32 ptg",
+            "from": "UOB",
+            "title": "Notis bayaran Levis Pay",
+            "detail": "Dua notis bayaran UOB bagi pihak Levis Pay diterima pada 23 Disember."
+          },
+          {
+            "time": "17 Dis · 5:00 ptg",
+            "from": "ePerolehan",
+            "title": "Projek rintis Tanya ePerolehan",
+            "detail": "Notifikasi pembekal tentang projek rintis Tanya ePerolehan."
+          },
+          {
+            "time": "13 Dis · 10:11 mlm",
+            "from": "Google Play",
+            "title": "Perubahan pengesahan pembelian",
+            "detail": "Makluman perubahan pengesahan pembelian Google Play."
+          },
+          {
+            "time": "1 Dis · 4:39 ptg",
+            "from": "Selgate Rawang",
+            "title": "Balasan salinan dokumen lesen parkir",
+            "detail": "Balasan permintaan salinan dokumen untuk permohonan lesen premis parkir."
+          }
+        ]
+      }
+    }
+  }
 }
