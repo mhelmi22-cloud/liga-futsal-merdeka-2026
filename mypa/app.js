@@ -928,7 +928,7 @@ async function init() {
   closeAllSheets();
   bindEvents();
   try {
-    const res = await fetch("data.json", { cache: "no-store" });
+    const res = await fetch("./data.json", { cache: "no-store" });
     if (!res.ok) throw new Error("Gagal muat data.json");
     state.data = await res.json();
     renderHeader(state.data);
@@ -973,3 +973,16 @@ document.addEventListener("visibilitychange", () => {
     }
   }
 });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    const legacyScope = new URL("../", location.href).href;
+    return Promise.all(registrations
+      .filter((reg) => reg.scope === legacyScope)
+      .map((reg) => reg.unregister()));
+  }).then(() => {
+    if ("caches" in window) {
+      return Promise.all(["mypa-pwa-v1", "mypa-pwa-v2", "mypa-pwa-v3"].map((key) => caches.delete(key)));
+    }
+  }).catch(() => {});
+}

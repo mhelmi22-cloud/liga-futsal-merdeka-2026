@@ -207,7 +207,7 @@ html, body {
 .hero-media {
   position: absolute;
   inset: 0;
-  background: url("assets/hero-golf.jpg") center right / cover no-repeat;
+  background: url("./assets/hero-golf.jpg") center right / cover no-repeat;
   transform: scale(1.02);
 }
 .hero-overlay {

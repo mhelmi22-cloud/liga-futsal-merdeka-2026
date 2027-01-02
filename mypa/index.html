@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#090d16" />
+  <title>MyPA Pro · Command Centre</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="MyPA Pro" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20270102-12" />
+</head>
+<body class="view-dashboard">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="pro-layout">
+    <!-- Left Sidebar (Unfolded Foldable / Tablet / Desktop >= 700px) -->
+    <aside class="pro-sidebar" id="proSidebar" aria-label="Navigasi utama">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="11" fill="url(#mypaGrad)"/>
+            <path d="M9.5 24.5V11.5L18 19.5L26.5 11.5V24.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="mypaGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <div class="sidebar-title">MyPA <span>Pro</span></div>
+          <div class="sidebar-sub">Command Centre</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <button class="side-item active" type="button" data-view="Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="side-item" type="button" data-view="Tugasan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8.5 12.5 2.5 2.5 5-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Tugasan</span>
+          <span class="side-badge rose" id="sideTaskBadge">9</span>
+        </button>
+        <button class="side-item" type="button" data-view="Kalendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Kalendar</span>
+        </button>
+        <button class="side-item" type="button" data-view="Parkir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+          <span>Parkir Hospital</span>
+          <span class="side-badge amber" id="sideParkirBadge">8</span>
+        </button>
+        <button class="side-item" type="button" data-view="Projek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span>Projek &amp; Perniagaan</span>
+        </button>
+        <button class="side-item" type="button" data-view="Kewangan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>Kewangan</span>
+        </button>
+        <button class="side-item" type="button" data-view="Komunikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Komunikasi</span>
+          <span class="side-badge blue" id="sideCommBadge">31</span>
+        </button>
+        <button class="side-item" type="button" data-view="Nota">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span>Nota</span>
+          <span class="side-badge slate" id="sideNotesBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-label">Perniagaan Saya</div>
+      <nav class="sidebar-nav sidebar-biz-nav" id="sidebarBizNav" aria-label="Perniagaan Saya">
+        <button class="side-item biz-item" type="button" data-business="fasurefa-parking">
+          <span class="biz-dot emerald"></span><span>Fasurefa Parking</span>
+        </button>
+        <button class="side-item biz-item" type="button" data-business="fasurefa-enterprise">
+          <span class="biz-dot amber"></span><span>Fasurefa Enterprise</span>
+        </button>
+        <button class="side-item biz-item" type="button" data-business="platinum-commuter">
+          <span class="biz-dot cyan"></span><span>Platinum Commuter</span>
+        </button>
+        <button class="side-item biz-item" type="button" data-business="imag-wallsticker">
+          <span class="biz-dot purple"></span><span>IMAG WallSticker</span>
+        </button>
+        <button class="side-item biz-item" type="button" data-business="tender-perolehan">
+          <span class="biz-dot blue"></span><span>Tender &amp; Perolehan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="owner-chip">
+          <div class="owner-avatar">MH</div>
+          <div class="owner-meta">
+            <div class="owner-name">Mohammad Helmi</div>
+            <div class="owner-role">MyPA Pro · MYT</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="pro-main">
+      <!-- Hero Banner -->
+      <header class="hero-card">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <div class="topbar">
+            <div class="brand-group mobile-only">
+              <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" title="Buka menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h12"/></svg>
+              </button>
+              <div class="brand-title">
+                <span class="brand-my">My</span><span class="brand-pa">PA</span>
+                <span class="brand-pro-tag">Pro</span>
+              </div>
+            </div>
+
+            <div class="hero-desktop-title desktop-only">
+              <span class="hero-page-title" id="heroPageTitle">Dashboard</span>
+              <span class="hero-date-inline" id="dateLineDesktop">Sabtu, 2 Januari 2027 (MYT)</span>
+            </div>
+
+            <div class="topbar-actions">
+              <div class="search-wrap" id="searchWrap">
+                <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+                <input type="search" id="searchInput" placeholder="Cari tugasan, projek..." autocomplete="off" />
+                <button class="search-clear" id="searchClear" type="button" aria-label="Padam carian" hidden>&times;</button>
+              </div>
+
+              <button class="icon-btn bell-btn" id="urgentBellBtn" type="button" title="Lihat tindakan segera" aria-label="Tindakan segera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="bell-badge" id="urgentBadge">3</span>
+              </button>
+
+              <a class="avatar-pill grok-link" id="ownerAvatar" href="https://grok.com/" target="_blank" rel="noopener noreferrer" aria-label="Buka Grok" title="Buka Grok">
+                <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-text">
+              <p class="date-line mobile-only" id="dateLine">Sabtu, 2 Januari 2027 (MYT)</p>
+              <p class="site-updated" id="siteUpdated">
+                <span class="update-live-dot" aria-hidden="true"></span>
+                <span id="siteUpdatedText">Kemas kini: 2 Jan 2027, 10:30 pg MYT</span>
+              </p>
+            </div>
+
+            <div class="weather-pill" id="weatherPill" title="Ramalan cuaca Kelab Rekreasi Tentera Udara (KRTU), Subang, 5:00 ptg – 7:00 ptg">
+              <div class="weather-icon" id="weatherIcon" aria-hidden="true">⛅</div>
+              <div class="weather-meta">
+                <div class="weather-top">
+                  <span class="weather-city" id="weatherCity">KRTU · 5–7 ptg</span>
+                  <span class="weather-temp" id="weatherTemp">—</span>
+                </div>
+                <div class="weather-bottom">
+                  <span id="weatherRain"></span>
+                  <span id="weatherStatus"></span>
+                </div>
+                <span id="weatherNote" hidden></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Search Active Banner -->
+      <div class="search-banner" id="searchBanner" hidden>
+        <span id="searchBannerText"></span>
+        <button class="link-btn" id="clearSearchBannerBtn" type="button">Tunjuk semua</button>
+      </div>
+
+      <!-- KPI Strip + Daily Productivity Score Ring -->
+      <section class="kpi-pro-strip" id="kpiStrip" aria-label="Ringkasan Utama">
+        <div class="kpi-grid-4">
+          <button class="kpi-card kpi-blue" type="button" data-jump="Projek">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpiProjects">8</div>
+              <div class="kpi-label">Kerja Berjalan</div>
+            </div>
+          </button>
+
+          <button class="kpi-card kpi-amber" type="button" data-jump="Tugasan">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8.5 12.5 2.5 2.5 5-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpiOpenTasks">9</div>
+              <div class="kpi-label">Tindakan Terbuka</div>
+            </div>
+          </button>
+
+          <button class="kpi-card kpi-purple" type="button" data-jump="Kalendar">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpiNearestDate">4 Jan</div>
+              <div class="kpi-label">Tarikh Terdekat</div>
+            </div>
+          </button>
+
+          <button class="kpi-card kpi-emerald" type="button" data-jump="Kewangan">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpiBalance">RM21,000</div>
+              <div class="kpi-label">Baki Rantau Panjang</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Daily Productivity Score Card -->
+        <button class="kpi-card kpi-score" type="button" data-jump="Tugasan" aria-label="Skor Produktiviti Harian">
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 48 48" class="score-ring-svg">
+              <circle cx="24" cy="24" r="19" class="score-track"></circle>
+              <circle cx="24" cy="24" r="19" class="score-progress" id="scoreRingCircle" stroke-dasharray="119.38" stroke-dashoffset="119.38"></circle>
+            </svg>
+            <span class="score-pct" id="scoreRingPct">0%</span>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-val score-title">Produktiviti Hari Ini</div>
+            <div class="kpi-label" id="scoreRingSub">0/9 tugasan selesai</div>
+          </div>
+        </button>
+      </section>
+
+      <!-- Main Bento Grid -->
+      <section class="pro-bento" id="bentoGrid">
+        <!-- 1. MyPA AI · Ringkasan Hari Ini -->
+        <article class="bento-card card-ai" data-section="Dashboard">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ai-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+              </span>
+              <div>
+                <h2>MyPA AI</h2>
+                <p class="card-sub">Ringkasan Hari Ini untuk Tuan</p>
+              </div>
+            </div>
+            <span class="ai-pill">LIVE</span>
+          </div>
+          <ul class="ai-bullets" id="aiSummaryBullets"></ul>
+          <button class="ai-cta" id="openAiBriefBtn" type="button">Jana Ringkasan Penuh →</button>
+        </article>
+
+        <!-- 2. Priority Command Centre -->
+        <article class="bento-card card-priority" data-section="Tugasan">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon rose" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </span>
+              <h2>Priority Command Centre</h2>
+            </div>
+            <button class="link-btn" id="toggleAllTasksBtn" type="button">Lihat Semua ›</button>
+          </div>
+          <div class="priority-filters" id="priorityFilters" role="tablist">
+            <button class="pf-pill pf-overdue active" type="button" data-pfilter="overdue">
+              <span class="pf-dot"></span>Overdue <strong id="cntOverdue">0</strong>
+            </button>
+            <button class="pf-pill pf-today" type="button" data-pfilter="today">
+              <span class="pf-dot"></span>Hari Ini <strong id="cntToday">0</strong>
+            </button>
+            <button class="pf-pill pf-week" type="button" data-pfilter="week">
+              <span class="pf-dot"></span>7 Hari <strong id="cntWeek">0</strong>
+            </button>
+            <button class="pf-pill pf-done" type="button" data-pfilter="done">
+              <span class="pf-dot"></span>Selesai <strong id="cntDone">0</strong>
+            </button>
+          </div>
+          <div class="priority-list" id="priorityList"></div>
+        </article>
+
+        <!-- 3. Kalendar Januari 2027 -->
+        <article class="bento-card card-calendar" data-section="Kalendar">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <h2 id="calMonthTitle">Januari 2027</h2>
+            </div>
+            <span class="card-hint">Klik tarikh</span>
+          </div>
+          <div class="cal-weekdays">
+            <span>I</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>A</span>
+          </div>
+          <div class="cal-days" id="calDaysGrid"></div>
+          <div class="cal-detail-box" id="calDetailBox" hidden></div>
+        </article>
+
+        <!-- 4. Ringkasan Kewangan (Verified Data Only) -->
+        <article class="bento-card card-finance" data-section="Kewangan">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg>
+              </span>
+              <h2>Ringkasan Kewangan</h2>
+            </div>
+            <div class="fin-head-actions">
+              <div class="seg-toggle" id="finModeToggle">
+                <button class="seg-btn active" type="button" data-finmode="perniagaan">Perniagaan</button>
+                <button class="seg-btn" type="button" data-finmode="peribadi">Peribadi</button>
+              </div>
+              <button class="mini-add-btn" type="button" data-quick="expense">+ Rekod</button>
+            </div>
+          </div>
+
+          <div class="fin-3boxes" id="finBoxes"></div>
+          <div class="fin-breakdown" id="finBreakdown"></div>
+        </article>
+
+        <!-- 5. Projek & Perniagaan -->
+        <article class="bento-card card-projects" data-section="Projek">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </span>
+              <h2>Projek &amp; Perniagaan</h2>
+            </div>
+            <button class="link-btn" type="button" data-jump="Projek">Lihat Semua ›</button>
+          </div>
+          <div class="projects-list" id="projectsList"></div>
+        </article>
+
+        <!-- 6. Komunikasi (4 Channel Modals) -->
+        <article class="bento-card card-comm" data-section="Komunikasi">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <h2>Komunikasi</h2>
+            </div>
+            <span class="comm-pill" id="commTotalPill">31 rekod</span>
+          </div>
+          <div class="comm-rows" id="commRows"></div>
+        </article>
+
+        <!-- 7. Jadual Terdekat & 5 Kemas Kini Terbaru -->
+        <article class="bento-card card-schedule" data-section="Kalendar">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+              </span>
+              <h2 id="schedCardTitle">Jadual Terdekat</h2>
+            </div>
+            <div class="seg-toggle" id="schedModeToggle">
+              <button class="seg-btn active" type="button" data-sched="jadual">Jadual</button>
+              <button class="seg-btn" type="button" data-sched="terbaru">5 Terbaru</button>
+            </div>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+          <div class="updates-list" id="recentUpdatesList" hidden></div>
+        </article>
+
+        <!-- 8. Cuti & Tarikh Penting -->
+        <article class="bento-card card-dates" data-section="Kalendar">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+              </span>
+              <h2>Cuti &amp; Tarikh Penting</h2>
+            </div>
+            <span class="card-hint">Jan 2027</span>
+          </div>
+          <div class="dates-list" id="importantDatesList"></div>
+        </article>
+
+        <!-- 9. Aksi Pantas & Pautan -->
+        <article class="bento-card card-actions" data-section="Dashboard">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="ct-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round"/></svg>
+              </span>
+              <h2>Aksi Pantas</h2>
+            </div>
+            <span class="card-hint">1-klik</span>
+          </div>
+          <div class="quick-actions-grid">
+            <button class="qa-tile qa-blue" type="button" data-quick="task">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8.5 12.5 2.5 2.5 5-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>+ Tugasan</span>
+            </button>
+            <button class="qa-tile qa-amber" type="button" data-quick="note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              <span>+ Nota</span>
+            </button>
+            <button class="qa-tile qa-emerald" type="button" data-quick="expense">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              <span>+ Perbelanjaan</span>
+            </button>
+            <button class="qa-tile qa-cyan" type="button" data-jump="Parkir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+              <span>Parkir</span>
+            </button>
+            <a class="qa-tile qa-purple" href="https://grok.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg>
+              <span>Tanya Grok</span>
+            </a>
+          </div>
+          <div class="quick-links-strip" id="quickLinksGrid"></div>
+        </article>
+      </section>
+
+      <!-- Dedicated Parkir Hospital View -->
+      <section class="dedicated-view" id="parkingView" hidden>
+        <div class="view-head">
+          <div>
+            <h2>Dashboard Parkir Hospital</h2>
+            <p class="view-note" id="parkingChecked">Data disemak 2 Januari 2027</p>
+          </div>
+          <button class="back-btn" type="button" data-jump="Dashboard">← Dashboard</button>
+        </div>
+
+        <section class="kpi-grid-4 parking-kpis" aria-label="Ringkasan parkir hospital">
+          <div class="kpi-card kpi-rose">
+            <div class="kpi-body">
+              <div class="kpi-val" id="parkUnpaidCount">8</div>
+              <div class="kpi-label" id="parkUnpaidLabel">Belum bayar (RM610)</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-emerald">
+            <div class="kpi-body">
+              <div class="kpi-val" id="parkPaidAmount">RM870</div>
+              <div class="kpi-label" id="parkPaidLabel">Dis dibayar (12/19)</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-body">
+              <div class="kpi-val" id="parkRequests">0</div>
+              <div class="kpi-label">Permintaan Staf</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-body">
+              <div class="kpi-val" id="parkNextEvent">9 Jan</div>
+              <div class="kpi-label" id="parkNextLabel">SSHR Antenatal</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="parking-grid">
+          <article class="bento-card">
+            <div class="card-head">
+              <h2>Status Bayaran Vendor &amp; Claim</h2>
+              <span class="card-hint">Selgate Rawang</span>
+            </div>
+            <div class="parking-list" id="parkingPayments"></div>
+          </article>
+          <article class="bento-card">
+            <div class="card-head">
+              <h2>Permintaan Staf &amp; Kehadiran</h2>
+              <span class="card-hint">Rekod group</span>
+            </div>
+            <div class="parking-list" id="parkingRequests"></div>
+          </article>
+          <article class="bento-card">
+            <div class="card-head">
+              <h2>Tapak &amp; Lesen Parkir</h2>
+              <span class="card-hint">3 hospital</span>
+            </div>
+            <div class="parking-list" id="parkingSites"></div>
+          </article>
+          <article class="bento-card">
+            <div class="card-head">
+              <h2>Acara &amp; Taklimat Parkir</h2>
+              <span class="card-hint">Januari 2027</span>
+            </div>
+            <div class="parking-list" id="parkingEvents"></div>
+          </article>
+        </div>
+        <p class="view-source" id="parkingSourceNote"></p>
+      </section>
+
+      <!-- Dedicated Business Detail View -->
+      <section class="dedicated-view" id="businessView" hidden>
+        <div class="view-head">
+          <div>
+            <h2 id="bizViewTitle">Perniagaan</h2>
+            <p class="view-note" id="bizViewSub"></p>
+          </div>
+          <button class="back-btn" type="button" data-jump="Dashboard">← Dashboard</button>
+        </div>
+        <div class="biz-detail-grid" id="bizDetailContent"></div>
+      </section>
+
+      <!-- Dedicated Notes View -->
+      <section class="dedicated-view" id="notesView" hidden>
+        <div class="view-head">
+          <div>
+            <h2>Nota Pantas Tuan</h2>
+            <p class="view-note">Disimpan secara setempat pada peranti ini (localStorage).</p>
+          </div>
+          <div class="view-head-btns">
+            <button class="mini-add-btn" type="button" data-quick="note">+ Nota Baharu</button>
+            <button class="back-btn" type="button" data-jump="Dashboard">← Dashboard</button>
+          </div>
+        </div>
+        <div class="notes-list" id="notesList"></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>MyPA Pro · Command Centre · Mohammad Helmi</span>
+        <span id="footerUpdated">Kemas kini data: 2 Januari 2027</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Fixed Bottom Navigation (Folded Cover Screen <= 699px) -->
+  <nav class="bottom-nav" aria-label="Navigasi mudah alih">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" type="button" data-view="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" type="button" data-view="Parkir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+        <span>Parkir</span>
+      </button>
+      <button class="nav-item" type="button" data-view="Tugasan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8.5 12.5 2.5 2.5 5-5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Tugasan</span>
+      </button>
+      <button class="nav-item" type="button" data-view="Projek">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Projek</span>
+      </button>
+      <button class="nav-item" type="button" id="mobileMoreBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg>
+        <span>Lainnya</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal 1: Channel Updates (WA Business, WA Personal, Emel mhelmi22, Emel Fasurefa) -->
+  <div class="sheet-backdrop" id="updateSheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="sheetTitle">Kemas kini</h2>
+          <p class="sheet-meta" id="sheetMeta"></p>
+        </div>
+        <button class="sheet-close" type="button" data-close-sheet="updateSheet" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-list" id="sheetList"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: MyPA AI Full Daily Action Briefing -->
+  <div class="sheet-backdrop" id="aiSheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="aiSheetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="aiSheetTitle">Ringkasan Penuh Hari Ini</h2>
+          <p class="sheet-meta" id="aiSheetMeta">Dijana daripada data sahih MyPA</p>
+        </div>
+        <button class="sheet-close" type="button" data-close-sheet="aiSheet" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-list" id="aiSheetBody"></div>
+      <div class="sheet-foot">
+        <button class="btn-secondary" id="copyAiBriefBtn" type="button">Salin untuk Bibik</button>
+        <a class="btn-primary" href="https://grok.com/" target="_blank" rel="noopener noreferrer">Buka Grok ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: One-Tap Quick Action (+ Tugasan / + Nota / + Perbelanjaan) -->
+  <div class="sheet-backdrop" id="actionSheet" hidden>
+    <div class="sheet-panel sheet-compact" role="dialog" aria-modal="true" aria-labelledby="actionSheetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="actionSheetTitle">Aksi Pantas</h2>
+          <p class="sheet-meta" id="actionSheetMeta">Disimpan terus pada peranti ini</p>
+        </div>
+        <button class="sheet-close" type="button" data-close-sheet="actionSheet" aria-label="Tutup">&times;</button>
+      </div>
+      <form class="sheet-form" id="quickActionForm">
+        <input type="hidden" id="qaMode" value="task" />
+        <div class="form-field" id="qaAmountWrap" hidden>
+          <label for="qaAmount">Jumlah (RM) &amp; Jenis</label>
+          <div class="form-row-2">
+            <input type="number" step="0.01" id="qaAmount" placeholder="cth. 120.00" />
+            <select id="qaFinType">
+              <option value="keluar">Perbelanjaan</option>
+              <option value="masuk">Duit Masuk</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field" id="qaDateWrap" hidden>
+          <label for="qaDueDate">Tarikh sasaran (pilihan)</label>
+          <input type="date" id="qaDueDate" />
+        </div>
+        <div class="form-field">
+          <label for="qaText" id="qaTextLabel">Catatan</label>
+          <textarea id="qaText" rows="3" placeholder="Tulis tugasan, nota atau rekod di sini..." required></textarea>
+        </div>
+        <div class="form-status" id="qaStatus" hidden></div>
+        <div class="sheet-foot">
+          <button class="btn-secondary" id="copyQaBtn" type="button">Salin untuk Bibik</button>
+          <button class="btn-primary" type="submit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Mobile "Lainnya" Sheet -->
+  <div class="sheet-backdrop" id="moreSheet" hidden>
+    <div class="sheet-panel sheet-compact" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="moreSheetTitle">Menu MyPA Pro</h2>
+          <p class="sheet-meta">Paparan &amp; Perniagaan Saya</p>
+        </div>
+        <button class="sheet-close" type="button" data-close-sheet="moreSheet" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="sheet-list">
+        <div class="more-grid">
+          <button class="more-btn" type="button" data-more-view="Kalendar">Kalendar</button>
+          <button class="more-btn" type="button" data-more-view="Kewangan">Kewangan</button>
+          <button class="more-btn" type="button" data-more-view="Komunikasi">Komunikasi</button>
+          <button class="more-btn" type="button" data-more-view="Nota">Nota Pantas</button>
+        </div>
+        <div class="more-section-label">Perniagaan Saya</div>
+        <div class="more-biz-list">
+          <button class="more-biz-btn" type="button" data-more-biz="fasurefa-parking"><span class="biz-dot emerald"></span>Fasurefa Parking</button>
+          <button class="more-biz-btn" type="button" data-more-biz="fasurefa-enterprise"><span class="biz-dot amber"></span>Fasurefa Enterprise</button>
+          <button class="more-biz-btn" type="button" data-more-biz="platinum-commuter"><span class="biz-dot cyan"></span>Platinum Commuter</button>
+          <button class="more-biz-btn" type="button" data-more-biz="imag-wallsticker"><span class="biz-dot purple"></span>IMAG WallSticker</button>
+          <button class="more-biz-btn" type="button" data-more-biz="tender-perolehan"><span class="biz-dot blue"></span>Tender &amp; Perolehan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20270102-12" defer></script>
+</body>
+</html>
