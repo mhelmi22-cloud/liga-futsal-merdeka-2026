@@ -925,6 +925,7 @@ function bindEvents() {
 }
 
 async function init() {
+  closeAllSheets();
   bindEvents();
   try {
     const res = await fetch("data.json", { cache: "no-store" });
@@ -957,3 +958,18 @@ if ("serviceWorker" in navigator) {
       .catch((err) => console.warn("Service worker MyPA tidak didaftarkan:", err));
   });
 }
+
+// Pulihkan tatalan jika PWA dibuka semula dari latar belakang atau cache halaman.
+function syncScrollLock() {
+  const open = Array.from(document.querySelectorAll(".sheet-backdrop")).some((el) => !el.hidden);
+  document.body.classList.toggle("sheet-open", open);
+}
+window.addEventListener("pageshow", syncScrollLock);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    syncScrollLock();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistration("./").then((reg) => reg && reg.update()).catch(() => {});
+    }
+  }
+});

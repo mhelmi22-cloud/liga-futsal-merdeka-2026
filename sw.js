@@ -1,12 +1,12 @@
 const CACHE_PREFIX = "mypa-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v2";
+const CACHE_NAME = CACHE_PREFIX + "v3";
 const SCOPE = new URL(self.registration.scope);
 
 const PRECACHE = [
   "./",
   "./index.html",
-  "./styles.css?v=20270102-10",
-  "./app.js?v=20270102-10",
+  "./styles.css?v=20270102-11",
+  "./app.js?v=20270102-11",
   "./data.json",
   "./manifest.webmanifest",
   "./assets/hero-golf.jpg",

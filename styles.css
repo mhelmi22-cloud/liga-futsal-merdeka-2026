@@ -31,7 +31,6 @@ html, body {
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
-  overflow-x: hidden;
   color-scheme: dark;
 }
 
@@ -1252,7 +1251,9 @@ body.view-single .bento-card.hidden-section { display: none !important; }
 }
 .more-section-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); margin-bottom: 7px; }
 .more-biz-list { display: flex; flex-direction: column; gap: 6px; }
-body.sheet-open { overflow: hidden; }
+body.sheet-open:has(.sheet-backdrop:not([hidden])) {
+  overflow-y: hidden;
+}
 
 @media (min-width: 720px) {
   .sheet-backdrop { align-items: center; }
@@ -1337,5 +1338,60 @@ body.sheet-open { overflow: hidden; }
     padding-top: calc(10px + env(safe-area-inset-top, 0px));
     padding-right: calc(10px + env(safe-area-inset-right, 0px));
     padding-left: calc(10px + env(safe-area-inset-left, 0px));
+  }
+}
+
+/* Pulihkan tatalan menegak dokumen pada Android, PWA dan desktop */
+html {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: auto;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+}
+.pro-layout {
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+.pro-main {
+  height: auto;
+  overflow: visible;
+}
+.pro-sidebar {
+  height: 100dvh;
+  overscroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet-backdrop[hidden] {
+  display: none !important;
+  pointer-events: none !important;
+}
+.sheet-backdrop:not([hidden]) {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sheet-list {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 699px) {
+  .pro-main {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
   }
 }
