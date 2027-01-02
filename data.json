@@ -1,7 +1,7 @@
 {
   "meta": {
-    "brand": "MyPA",
-    "subtitle": "Pusat Kerja Peribadi",
+    "brand": "MyPA Pro",
+    "subtitle": "Command Centre",
     "ownerName": "Mohammad Helmi",
     "initials": "MH",
     "slogan": "Fokus, Siap, Gerak.",
@@ -189,7 +189,9 @@
       "detail": "DigitalOcean (Bil Disember USD 6.48) gagal dicaj pada 1 Jan 2027.",
       "group": "Bil",
       "urgency": "Segera",
-      "badge": "Segera"
+      "badge": "Segera",
+      "dueDate": "2027-01-01",
+      "business": "fasurefa-enterprise"
     },
     {
       "id": "pbb",
@@ -197,7 +199,9 @@
       "detail": "Public Bank (Semak ansuran kenderaan) — abaikan jika sudah dibayar.",
       "group": "Bil",
       "urgency": "Segera",
-      "badge": "Segera"
+      "badge": "Segera",
+      "dueDate": "2027-01-02",
+      "business": "fasurefa-enterprise"
     },
     {
       "id": "celcom",
@@ -205,7 +209,9 @@
       "detail": "Tarikh akhir 31 Dis 2026 — semak resit bayaran.",
       "group": "Bil",
       "urgency": "Segera",
-      "badge": "Segera"
+      "badge": "Segera",
+      "dueDate": "2026-12-31",
+      "business": "fasurefa-enterprise"
     },
     {
       "id": "jps",
@@ -213,7 +219,9 @@
       "detail": "Mula Isnin, 4 Jan hingga 25 Jan · RM280 dalam talian (bawa PPK, SPKK, UPENS, LHDN TCC).",
       "group": "Tender",
       "urgency": "Menunggu",
-      "badge": "4 Jan"
+      "badge": "4 Jan",
+      "dueDate": "2027-01-04",
+      "business": "tender-perolehan"
     },
     {
       "id": "spotify",
@@ -221,7 +229,9 @@
       "detail": "Notis bayaran pengurus akaun gagal (23 Dis 2026).",
       "group": "Bil",
       "urgency": "Menunggu",
-      "badge": "Bil"
+      "badge": "Bil",
+      "dueDate": "2026-12-23",
+      "business": "fasurefa-enterprise"
     },
     {
       "id": "atome",
@@ -229,7 +239,9 @@
       "detail": "Notis susulan 27 Dis 2026 — sahkan status akaun.",
       "group": "Bil",
       "urgency": "Menunggu",
-      "badge": "Bil"
+      "badge": "Bil",
+      "dueDate": "2026-12-27",
+      "business": "fasurefa-enterprise"
     },
     {
       "id": "sshr",
@@ -237,7 +249,9 @@
       "detail": "Antenatal Class 9 Jan & CME 30 Jan · kadar rata RM5 peserta berdaftar.",
       "group": "Parkir",
       "urgency": "Menunggu",
-      "badge": "9 Jan"
+      "badge": "9 Jan",
+      "dueDate": "2027-01-09",
+      "business": "fasurefa-parking"
     },
     {
       "id": "hpg",
@@ -245,7 +259,9 @@
       "detail": "Selasa, 19 Jan 2027 · 9:00 pagi – 1:00 tgh hari, Auditorium Aras 2.",
       "group": "Parkir",
       "urgency": "Menunggu",
-      "badge": "19 Jan"
+      "badge": "19 Jan",
+      "dueDate": "2027-01-19",
+      "business": "fasurefa-parking"
     },
     {
       "id": "mof",
@@ -253,80 +269,106 @@
       "detail": "Sijil tamat 25 Jun 2027 — digalakkan baharu 6 bulan lebih awal.",
       "group": "Syarikat",
       "urgency": "Menunggu",
-      "badge": "Syarikat"
+      "badge": "Syarikat",
+      "dueDate": "2027-06-25",
+      "business": "fasurefa-enterprise"
     }
   ],
   "projects": [
     {
       "id": "sepang",
+      "business": "fasurefa-parking",
       "title": "Parking Selgate Sepang",
       "category": "Parkir",
-      "status": "Hendak bermula",
-      "detail": "LOA 5 tahun · Sewa tetap RM21,000/bulan · Bot khas aktif.",
-      "progress": null,
+      "status": "Aktif · LOA",
+      "value": "RM21,000/bln",
+      "detail": "LOA 5 tahun ditandatangani 20 Nov 2026 · Bot khas aktif 31 Dis.",
+      "nextAction": "Sedia fasa pelancaran tapak parkir.",
+      "progress": 20,
       "tone": "emerald"
     },
     {
+      "id": "rawang",
+      "business": "fasurefa-parking",
+      "title": "Parking Selgate Rawang",
+      "category": "Parkir",
+      "status": "Operasi Aktif",
+      "value": "RM870 / RM1,400",
+      "detail": "12 bayar (RM870), 8 belum bayar (RM610) · Lesen MPS dalam proses.",
+      "nextAction": "Hantar laporan kehadiran Dis & semak 8 invois tertunggak.",
+      "progress": 62,
+      "tone": "cyan"
+    },
+    {
       "id": "jps-bertam",
-      "title": "Tender JPS Sungai Bertam, Batang Kali",
+      "business": "tender-perolehan",
+      "title": "Tender JPS Sg Bertam",
       "category": "Tender",
       "status": "Dokumen 4–25 Jan",
-      "detail": "JPS/N/SEL/S/16/2026 (CP) · Dokumen RM280 · Tutup 26 Jan.",
-      "progress": null,
+      "value": "RM280 yuran",
+      "detail": "JPS/N/SEL/S/16/2026 (CP) · Tutup penghantaran 26 Jan 12:00 tgh hari.",
+      "nextAction": "Beli dokumen dalam talian bermula Isnin 4 Jan.",
+      "progress": 15,
       "tone": "amber"
     },
     {
       "id": "rantau-panjang",
-      "title": "Subkontrak Rantau Panjang, Klang",
+      "business": "fasurefa-enterprise",
+      "title": "Subkontr. Rantau Panjang",
       "category": "Projek",
       "status": "Baki RM21,000",
-      "detail": "Nilai kontrak RM28,000 · Sudah dibayar RM7,000 (25%).",
+      "value": "RM28,000 kontrak",
+      "detail": "Sudah dibayar RM7,000 (25%) pada 15 & 17 Dis · Baki RM21,000.",
+      "nextAction": "Pantau kemajuan kerja & baki bayaran RM21,000.",
       "progress": 25,
       "tone": "blue"
     },
     {
       "id": "siling-pvc",
-      "title": "Siling PVC Garaj Rumah Dato' Fairus",
+      "business": "fasurefa-enterprise",
+      "title": "Siling PVC Garaj Dato' Fairus",
       "category": "Projek",
-      "status": "Menunggu keputusan",
-      "detail": "Kontraktor Siling PVC (RM10,450) · Sebut harga QUO #176/2026.",
-      "progress": null,
+      "status": "Menunggu",
+      "value": "RM10,450",
+      "detail": "Sebut harga QUO #176/2026 · Menunggu keputusan lanjut.",
+      "nextAction": "Sahkan kelulusan sebelum jadual pemasangan.",
+      "progress": 10,
+      "tone": "purple"
+    },
+    {
+      "id": "platinum-commuter",
+      "business": "platinum-commuter",
+      "title": "Platinum Commuter",
+      "category": "Perniagaan",
+      "status": "Laman Aktif",
+      "value": "platinumcommuter.my",
+      "detail": "Laman perniagaan aktif di GitHub Pages · Pemasaran SEO/AEO sedia.",
+      "nextAction": "Semak tempahan & kemas kini kandungan bila perlu.",
+      "progress": 100,
+      "tone": "emerald"
+    },
+    {
+      "id": "imag-wallsticker",
+      "business": "imag-wallsticker",
+      "title": "IMAG WallSticker",
+      "category": "Perniagaan",
+      "status": "Sebut Harga",
+      "value": "IMG-2612-001",
+      "detail": "Kerja wall covering & sebut harga lump-sum mengikut ukuran cm.",
+      "nextAction": "Susulan sebut harga terkini jika ada permintaan baharu.",
+      "progress": 50,
       "tone": "purple"
     },
     {
       "id": "jambatan-semenyih",
+      "business": "fasurefa-enterprise",
       "title": "Lukisan As-Built Jambatan Semenyih",
-      "category": "Todoist",
+      "category": "Tugasan",
       "status": "Belum selesai",
+      "value": "Susulan",
       "detail": "Perlu susulan dan maklum balas lukisan as-built.",
-      "progress": null,
-      "tone": "slate"
-    },
-    {
-      "id": "amet-zinger",
-      "title": "Amet Zinger: Bentang Sistem OrderKu",
-      "category": "Todoist",
-      "status": "Belum selesai",
-      "detail": "Pembentangan sistem OrderKu kepada Mirul.",
-      "progress": null,
-      "tone": "slate"
-    },
-    {
-      "id": "jnt-wa",
-      "title": "J&T: Setup Sistem WhatsApp",
-      "category": "Todoist",
-      "status": "Belum selesai",
-      "detail": "Penyediaan aliran kerja sistem WhatsApp.",
-      "progress": null,
-      "tone": "slate"
-    },
-    {
-      "id": "alia-restoran",
-      "title": "Alia Restoran: Setup Sistem",
-      "category": "Todoist",
-      "status": "Belum selesai",
-      "detail": "Penyediaan sistem tempahan pelanggan.",
-      "progress": null,
+      "nextAction": "Hubungi pihak terlibat untuk status lukisan.",
+      "progress": 30,
       "tone": "slate"
     }
   ],
@@ -539,7 +581,7 @@
     }
   ],
   "channelUpdates": {
-    "siteLastUpdated": "2 Jan 2027, 2:45 pg MYT",
+    "siteLastUpdated": "2 Jan 2027, 10:30 pg MYT",
     "sources": {
       "waBusiness": {
         "title": "WA Business",
@@ -759,5 +801,52 @@
         ]
       }
     }
-  }
+  },
+  "businesses": [
+    {
+      "id": "fasurefa-parking",
+      "name": "Fasurefa Parking",
+      "short": "Parkir Hospital",
+      "tone": "emerald",
+      "summary": "Operasi parkir Selgate Rawang (aktif), Selgate Sepang (LOA 5 tahun RM21,000/bln), dan taklimat Hospital Pasir Gudang 19 Jan.",
+      "verifiedValue": "Kutipan Dis RM870 · Belum bayar RM610 (8 invois)",
+      "nextAction": "Sahkan 8 invois belum bayar, hantar laporan kehadiran Dis SSHR, dan hadir taklimat Pasir Gudang 19 Jan."
+    },
+    {
+      "id": "fasurefa-enterprise",
+      "name": "Fasurefa Enterprise",
+      "short": "Kontrak & Syarikat",
+      "tone": "amber",
+      "summary": "Subkontrak Rantau Panjang (RM28,000, baki RM21,000), Siling PVC Garaj Dato' Fairus (RM10,450), dan pembaharuan sijil MOF (tamat 25 Jun 2027).",
+      "verifiedValue": "Baki kontrak RM21,000 · Sebut harga PVC RM10,450",
+      "nextAction": "Pantau baki Rantau Panjang, muktamadkan siling PVC, dan rancang pembaharuan MOF 6 bulan awal."
+    },
+    {
+      "id": "platinum-commuter",
+      "name": "Platinum Commuter",
+      "short": "Pengangkutan",
+      "tone": "cyan",
+      "summary": "Perniagaan pengangkutan Tuan dengan laman rasmi aktif di platinumcommuter.my.",
+      "verifiedValue": "Laman rasmi aktif (platinumcommuter.my)",
+      "nextAction": "Pantau pertanyaan pelanggan dan kemas kini laman jika ada promosi baharu."
+    },
+    {
+      "id": "imag-wallsticker",
+      "name": "IMAG WallSticker",
+      "short": "Wall Covering",
+      "tone": "purple",
+      "summary": "Kerja wall covering dan sebut harga pelanggan dengan format lump-sum (rujukan IMG-2612-001).",
+      "verifiedValue": "Rujukan sebut harga IMG-2612-001",
+      "nextAction": "Sediakan sebut harga baharu dalam format lump-sum (ukuran cm sahaja) apabila diminta."
+    },
+    {
+      "id": "tender-perolehan",
+      "name": "Tender & Perolehan",
+      "short": "JPS & JKR G5",
+      "tone": "blue",
+      "summary": "Tender JPS Sungai Bertam (JPS/N/SEL/S/16/2026 CP), pemantauan mingguan tender JKR G5 Selangor, dan susulan ePerolehan.",
+      "verifiedValue": "Yuran dokumen JPS RM280 (4–25 Jan)",
+      "nextAction": "Beli dokumen tender JPS Sungai Bertam bermula Isnin 4 Jan 2027 dan hantar sebelum 26 Jan 12:00 tgh hari."
+    }
+  ]
 }

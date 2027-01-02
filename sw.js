@@ -1,12 +1,12 @@
 const CACHE_PREFIX = "mypa-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v1";
+const CACHE_NAME = CACHE_PREFIX + "v2";
 const SCOPE = new URL(self.registration.scope);
 
 const PRECACHE = [
   "./",
   "./index.html",
-  "./styles.css?v=20270102-9",
-  "./app.js?v=20270102-9",
+  "./styles.css?v=20270102-10",
+  "./app.js?v=20270102-10",
   "./data.json",
   "./manifest.webmanifest",
   "./assets/hero-golf.jpg",
@@ -55,7 +55,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.headers.has("range")) return;
 
   const url = new URL(request.url);
-  // Jangan pintas API luaran seperti Open-Meteo atau halaman di luar skop MyPA.
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
 
   const path = url.pathname.slice(SCOPE.pathname.length);
@@ -71,7 +70,6 @@ self.addEventListener("fetch", (event) => {
 
   const network = (async () => {
     try {
-      // Sentiasa dapatkan versi terkini; semak semula HTTP cache pelayar.
       const response = await fetch(request.url, {
         cache: "no-cache",
         credentials: "same-origin",
